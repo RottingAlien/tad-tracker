@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAD Tracker</title>
+<meta name="description" content="Mapa interativo da votação do Tesla Assisted Driving (FSD) no comité TCMV a 15 de dezembro de 2026: 15 países e 65% da população da UE.">
+<meta name="theme-color" content="#f3f0e8">
+<style>
+:root{
+  --paper:#f3f0e8; --paper2:#e9e5da; --ink:#1d1c19; --muted:#6b665c; --line:#d3cdbf;
+  --sea:#d8e3e9; --land:#e4dfd3; --eu:#fbfaf6; --eu-line:#a9a294;
+  --yes:#1f5470; --yes-ink:#f7f5ef; --ok:#c4622d; --good:#2f6b45; --bad:#9a3b2e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;
+  border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  font-weight:400;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+.sub{color:var(--muted);font-size:14px;max-width:520px}
+.sub b{color:var(--ink);font-weight:600}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:26px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:18px}}
+
+.mapbox{position:relative;background:var(--sea);border:1px solid var(--line)}
+svg#map{display:block;width:100%;height:auto;touch-action:manipulation}
+.other{fill:var(--land);stroke:#f4f7f8;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.cty{fill:var(--eu);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .12s}
+.cty.yes{fill:var(--yes)}
+.cty.appr{stroke:var(--ok);stroke-width:2.2}
+.cty:focus{outline:none}
+.cty:focus-visible{stroke:var(--ink);stroke-width:2.4}
+@media (hover:hover){.cty:hover{fill:#e3edf2}.cty.yes:hover{fill:#2a6a8c}}
+.mk{cursor:pointer}
+.mk circle.dot{fill:var(--eu);stroke:#8d867a;stroke-width:1}
+.mk.yes circle.dot{fill:var(--yes);stroke:var(--yes)}
+.mk.appr circle.dot{stroke:var(--ok);stroke-width:2}
+.mk .lead{stroke:#8d867a;stroke-width:.7;pointer-events:none}
+.mk text{font-size:8px;fill:var(--ink);text-anchor:middle;pointer-events:none;font-weight:600}
+.mk.yes text{fill:var(--yes-ink)}
+.mk:focus{outline:none}
+.mk:focus-visible circle.dot{stroke:var(--ink);stroke-width:2.4}
+.lbl{font-size:8.5px;fill:#3b3833;text-anchor:middle;pointer-events:none;font-weight:500}
+.lbl.yes{fill:#fff}
+
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:5px 8px;font-size:12.5px;
+  line-height:1.3;white-space:nowrap;opacity:0;transition:opacity .1s;transform:translate(-50%,-115%);z-index:3}
+.tip.on{opacity:1}
+.tip small{display:block;color:#cfc9bd;font-size:11.5px}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);padding:8px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block;border:1px solid #8d867a;background:var(--eu)}
+.sw.yes{background:var(--yes);border-color:var(--yes)}
+.sw.appr{border:2px solid var(--ok)}
+.sw.non{background:var(--land);border-color:var(--land)}
+
+.panel{padding-top:0}
+@media (max-width:860px){.panel{border-top:2px solid var(--ink);padding-top:12px}}
+@media (min-width:861px){.panel{position:sticky;top:16px}}
+.panel h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;
+  font-size:22px;margin:0 0 12px}
+.req{margin:0 0 16px}
+.req .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.req .k{font-size:14px}
+.req .v{font-size:20px;font-weight:600;white-space:nowrap}
+.req .v small{font-size:14px;color:var(--muted);font-weight:400}
+.bar{position:relative;height:10px;background:var(--paper2);margin-top:6px;border:1px solid var(--line)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--yes);transition:width .2s}
+.bar.ok i{background:var(--good)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.req .miss{font-size:13px;color:var(--muted);margin-top:4px}
+
+.verdict{border:1.5px solid var(--ink);padding:12px 14px;margin:6px 0 16px}
+.verdict .big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  font-size:28px;line-height:1.1}
+.verdict.pass{border-color:var(--good)} .verdict.pass .big{color:var(--good)}
+.verdict.fail .big{color:var(--bad)}
+.verdict p{margin:6px 0 0;font-size:14px}
+.verdict .note{color:var(--muted);font-size:13px}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;padding:9px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+button.primary{background:var(--ink);color:var(--paper)}
+button:hover{background:var(--paper2)}
+button.primary:hover{background:#3a3833}
+button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.rules{margin-top:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.rules p{margin:0 0 6px}
+
+section.list{margin-top:34px}
+section.list h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;font-size:22px;
+  margin:0 0 8px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 22px}
+.li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;
+  border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 2px;font-size:14px;border-radius:0}
+.li:hover{background:var(--paper2)}
+.li .box{width:14px;height:14px;border:1.5px solid #8d867a;background:var(--eu);display:inline-block}
+.li[aria-pressed="true"] .box{background:var(--yes);border-color:var(--yes)}
+.li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li .tag{font-size:11px;color:var(--ok);border:1px solid var(--ok);padding:0 4px;margin-left:6px;white-space:nowrap}
+.li .pc{color:var(--muted);font-variant-numeric:tabular-nums}
+
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--muted)}
+footer h3{font-size:13px;margin:0 0 6px;color:var(--ink);font-weight:600}
+footer ul{margin:0 0 10px;padding-left:18px}
+footer li{margin:0 0 3px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>TAD Tracker</h1>
+  <div class="sub">Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.</div>
+</header>
+
+<div class="layout">
+  <div>
+    <div class="mapbox" id="mapbox">
+      <!--MAP-->
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <div class="legend">
+      <span><i class="sw"></i>Sem seleção</span>
+      <span><i class="sw yes"></i>A favor</span>
+      <span><i class="sw appr"></i>Já aprovou o TAD a nível nacional</span>
+      <span><i class="sw non"></i>Fora da UE (não vota)</span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <h2>Requisitos</h2>
+    <div class="req">
+      <div class="row"><span class="k">Países a favor <small>(mín. 15 de 27)</small></span><span class="v num"><span id="cnt">0</span> <small>/ 15</small></span></div>
+      <div class="bar" id="barC"><i></i><b style="left:calc(15/27*100% - 1px)"></b></div>
+      <div class="miss" id="missC"></div>
+    </div>
+    <div class="req">
+      <div class="row"><span class="k">População da UE <small>(mín. 65%)</small></span><span class="v num"><span id="pop">0,0%</span> <small>/ 65%</small></span></div>
+      <div class="bar" id="barP"><i></i><b style="left:65%"></b></div>
+      <div class="miss" id="missP"></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="big" id="vBig"></div>
+      <p id="vTxt"></p>
+      <p class="note" id="vNote"></p>
+    </div>
+    <div class="btns">
+      <button class="primary" id="bAppr">Selecionar países que já aprovaram o FSD</button>
+      <button id="bAll">Selecionar todos</button>
+      <button id="bClear">Limpar</button>
+    </div>
+    <div class="rules">
+      <p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>
+      <p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>
+      <p>A ordem de trabalhos do TCMV diz “with possible vote”: a votação pode acontecer a 15 de dezembro, mas não é garantida.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="list">
+  <h2>Os 27 Estados-Membros</h2>
+  <div class="grid" id="list"></div>
+</section>
+
+<footer>
+  <h3>Fontes e dados</h3>
+  <ul>
+    <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
+    <li><b>Data e ordem de trabalhos:</b> <a href="https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">ordem de trabalhos provisória da 120.ª reunião do TCMV, 15.12.2026</a>, ponto 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>.</li>
+    <li><b>Países que já aprovaram o TAD a nível nacional (12):</b> Países Baixos (RDW, aprovação provisória de 10.04.2026) e os que reconheceram essa aprovação: Lituânia (20.05), Estónia (29.05), Dinamarca (09.06), Bélgica (10.06), Eslovénia (07.09), Chéquia (21.09), Croácia (29.09), Eslováquia (16.10), Letónia (26.10), Finlândia (10.11) e Itália (19–20.11.2026). Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (atualizado 04.12.2026)</a>. Reconhecer a aprovação neerlandesa não obriga a votar a favor no TCMV (a Finlândia disse-o expressamente).</li>
+    <li><b>Posições declaradas, sem aprovação nacional:</b> a França anunciou a 04.12.2026 que votará a favor (<a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">ministério francês dos Transportes</a>). A Alemanha apoia uma aprovação europeia rápida, mas não reconheceu a aprovação neerlandesa. A Suécia recomendou votar contra se o sistema puder exceder os limites de velocidade.</li>
+    <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
+  </ul>
+  Dados revistos a 7 de dezembro de 2026. Página não oficial.
+</footer>
+</div>
+
+<script>
+const EU_TOTAL = 452162974;
+// code, nome, população (Decisão 2025/2427), aprovou nacionalmente
+const C = [
+ ["DE","Alemanha",83502300,0],["FR","França",68635943,0],["IT","Itália",59635202,1],["ES","Espanha",49093546,0],
+ ["PL","Polónia",37475594,0],["RO","Roménia",19036031,0],["NL","Países Baixos",18191086,1],["BE","Bélgica",11900123,1],
+ ["CZ","Chéquia",10921096,1],["PT","Portugal",10749635,0],["SE","Suécia",10583000,0],["GR","Grécia",10409547,0],
+ ["HU","Hungria",9539502,0],["AT","Áustria",9180000,0],["BG","Bulgária",6437360,0],["DK","Dinamarca",5985790,1],
+ ["FI","Finlândia",5626971,1],["SK","Eslováquia",5456246,1],["IE","Irlanda",5440278,0],["HR","Croácia",3874350,1],
+ ["LT","Lituânia",2890664,1],["SI","Eslovénia",2130850,1],["LV","Letónia",1860565,1],["EE","Estónia",1369995,1],
+ ["CY","Chipre",982966,0],["LU","Luxemburgo",680084,0],["MT","Malta",574250,0]
+].map(([code,name,pop,appr])=>({code,name,pop,appr:!!appr}));
+const byCode = Object.fromEntries(C.map(c=>[c.code,c]));
+const sel = new Set();
+const pct = p => p / EU_TOTAL * 100;
+const f1 = x => x.toLocaleString('pt-PT',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2 = x => x.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0 = x => x.toLocaleString('pt-PT');
+
+const mapEls = {};
+document.querySelectorAll('#map [data-code]').forEach(el=>{(mapEls[el.dataset.code] ||= []).push(el);});
+
+// list
+const list = document.getElementById('list');
+const sorted = [...C].sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+const listEls = {};
+for (const c of sorted){
+  const b = document.createElement('button');
+  b.className='li'; b.type='button'; b.setAttribute('aria-pressed','false');
+  b.innerHTML = `<i class="box"></i><span class="nm">${c.name}${c.appr?'<span class="tag">já aprovou</span>':''}</span><span class="pc">${f2(pct(c.pop))}%</span>`;
+  b.addEventListener('click',()=>toggle(c.code));
+  list.appendChild(b); listEls[c.code]=b;
+}
+
+function toggle(code){ sel.has(code)?sel.delete(code):sel.add(code); render(); }
+
+function render(){
+  let pop=0;
+  for (const c of C){
+    const on = sel.has(c.code);
+    for (const el of (mapEls[c.code]||[])) el.classList.toggle('appr', c.appr);
+    if (on) pop += c.pop;
+    for (const el of (mapEls[c.code]||[])){ el.classList.toggle('yes',on); el.setAttribute('aria-pressed', on); }
+    document.querySelectorAll(`#map [data-lbl="${c.code}"]`).forEach(l=>l.classList.toggle('yes',on));
+    listEls[c.code].setAttribute('aria-pressed', on);
+  }
+  const n = sel.size, p = pct(pop);
+  const out = 27 - n, outPop = 100 - p;
+  document.getElementById('cnt').textContent = n;
+  document.getElementById('pop').textContent = f1(p) + '%';
+  const bc = document.getElementById('barC'), bp = document.getElementById('barP');
+  bc.querySelector('i').style.width = (n/27*100)+'%';
+  bp.querySelector('i').style.width = Math.min(100,p)+'%';
+  bc.classList.toggle('ok', n>=15);
+  bp.classList.toggle('ok', p>=65);
+  document.getElementById('missC').textContent = n>=15 ? 'Requisito de países atingido.' : `Faltam ${15-n} ${15-n===1?'país':'países'}.`;
+  document.getElementById('missP').textContent = p>=65 ? 'Requisito de população atingido.' : `Faltam ${f1(65-p)} pontos percentuais (${f0(Math.ceil(0.65*EU_TOTAL - pop))} habitantes).`;
+
+  const base = n>=15 && p>=65;
+  const viaBlock = !base && n>=15 && out < 4; // minoria de bloqueio precisa de >= 4 países
+  const pass = base || viaBlock;
+  const v = document.getElementById('verdict');
+  v.classList.toggle('pass',pass); v.classList.toggle('fail',!pass);
+  document.getElementById('vBig').textContent = pass ? 'Aprovado' : 'Não aprovado';
+  let txt;
+  if (base) txt = `${n} países a favor, com ${f1(p)}% da população. Os dois requisitos estão cumpridos.`;
+  else if (viaBlock) txt = `${n} países a favor, mas só ${f1(p)}% da população. Passa na mesma: os ${out} países restantes são menos de 4 e não formam minoria de bloqueio.`;
+  else {
+    const m=[]; if (n<15) m.push(`${15-n} ${15-n===1?'país':'países'}`); if (p<65) m.push(`${f1(65-p)} pontos percentuais de população`);
+    txt = `${n} ${n===1?'país':'países'} a favor, com ${f1(p)}% da população. Falta: ${m.join(' e ')}.`;
+  }
+  document.getElementById('vTxt').textContent = txt;
+  document.getElementById('vNote').textContent = `Fora da seleção: ${out} ${out===1?'país':'países'}, ${f1(outPop)}% da população` + (out>=4 && outPop>35 ? ' (minoria de bloqueio possível).' : '.');
+}
+
+// map interactions
+const tip = document.getElementById('tip'), box = document.getElementById('mapbox');
+function showTip(code, x, y){
+  const c = byCode[code]; if(!c) return;
+  tip.innerHTML = `${c.name}<small>${f2(pct(c.pop))}% da população da UE${c.appr?' · já aprovou o TAD':''}${sel.has(code)?' · a favor':''}</small>`;
+  const r = box.getBoundingClientRect();
+  let lx = x - r.left, ly = y - r.top;
+  tip.classList.add('on');
+  const tw = tip.offsetWidth;
+  lx = Math.max(tw/2+4, Math.min(r.width - tw/2 - 4, lx));
+  if (ly < 60) { tip.style.transform='translate(-50%,20px)'; } else { tip.style.transform='translate(-50%,-115%)'; }
+  tip.style.left = lx+'px'; tip.style.top = ly+'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+let tipTimer;
+for (const [code, els] of Object.entries(mapEls)){
+  for (const el of els){
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.setAttribute('aria-label', byCode[code].name);
+    el.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
+    el.addEventListener('pointermove', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
+    el.addEventListener('pointerleave', e=>{ if(e.pointerType==='mouse') hideTip(); });
+    el.addEventListener('click', e=>{
+      toggle(code);
+      const r = el.getBoundingClientRect();
+      const x = e.clientX || r.left + r.width/2, y = e.clientY || r.top + r.height/2;
+      showTip(code, x, y);
+      if (e.pointerType !== 'mouse'){ clearTimeout(tipTimer); tipTimer=setTimeout(hideTip, 1800); }
+    });
+    el.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(code);} });
+    el.addEventListener('focus', ()=>{ const r=el.getBoundingClientRect(); showTip(code, r.left+r.width/2, r.top); });
+    el.addEventListener('blur', hideTip);
+  }
+}
+
+document.getElementById('bAppr').addEventListener('click',()=>{ sel.clear(); C.forEach(c=>{ if(c.appr) sel.add(c.code); }); render(); });
+document.getElementById('bAll').addEventListener('click',()=>{ C.forEach(c=>sel.add(c.code)); render(); });
+document.getElementById('bClear').addEventListener('click',()=>{ sel.clear(); render(); });
+render();
+</script>
+</body>
+</html>
