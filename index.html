@@ -24,6 +24,12 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-weight:400;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
 .sub{color:var(--muted);font-size:14px;max-width:520px}
+.brand{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1.5px solid var(--ink);align-self:center}
+.lang button{border:0;border-radius:0;padding:3px 9px;font-size:12.5px;letter-spacing:.06em;font-weight:600}
+.lang button+button{border-left:1.5px solid var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 .sub b{color:var(--ink);font-weight:600}
 
 .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:26px;align-items:start}
@@ -118,8 +124,12 @@ footer a{color:inherit}
 <body>
 <div class="wrap">
 <header>
-  <h1>TAD Tracker</h1>
-  <div class="sub">Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.</div>
+  <div class="brand"><h1>TAD Tracker</h1>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="sub" data-i18n="sub">Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.</div>
 </header>
 
 <div class="layout">
@@ -178,29 +188,29 @@ footer a{color:inherit}
 <path class="cty" data-code="AT" d="M278.3 413.3L278.6 417.1L281.7 418.2L282 419.4L285 421.1L287.7 419L289.1 421.3L291.6 421.6L293.2 423L295.1 423.1L298.3 419.8L304.6 419.9L309.4 418.4L309.1 420.9L312.8 425.7L337.6 430.9L341.8 427.3L348.3 426.9L352.2 425.4L354.5 426L355.4 423.1L360.5 419.9L360.1 413.3L362.2 412.4L362.8 410.9L362.4 409.6L359.8 408.5L361.7 407.2L364.1 408.4L367.3 407.8L366.8 405.5L368.1 402.6L364.7 396L365.6 392.3L364.8 390.5L360.8 388.9L358.8 390L355.2 389.8L352.5 387.9L343 385.6L342.2 389.6L340.6 390L339.5 392.6L332.1 392.4L329.4 389.5L328.3 393.4L325.6 392.7L324.2 396.5L317.6 399.8L316.9 401.3L319.1 404.6L318.4 407.5L320.2 408.7L319.6 411.8L317.2 410.6L315.8 408.4L313.4 408.8L310.3 407.3L309.9 409L304.4 409.4L299.3 412L296.3 412.4L294.4 410L289.3 409.2L288.3 412.4L286 413.7L286.3 412.3L281.2 408.2L278.5 408.9L279.7 410L278.3 413.3Z"/>
 </g><g class="labels">
 <text class="lbl" data-lbl="SK" x="396.0" y="392.6">SK</text>
-<text class="lbl" data-lbl="HU" x="391.4" y="418.7">HU</text>
-<text class="lbl" data-lbl="RO" x="460.0" y="432.1">RO</text>
-<text class="lbl" data-lbl="FI" x="437.1" y="105.5">FI</text>
-<text class="lbl" data-lbl="HR" x="349.3" y="468.9">HR</text>
-<text class="lbl" data-lbl="NL" x="234.8" y="326.8">NL</text>
-<text class="lbl" data-lbl="SI" x="338.4" y="439.2">SI</text>
-<text class="lbl" data-lbl="AT" x="340.1" y="411.2">AT</text>
-<text class="lbl" data-lbl="BG" x="473.1" y="488.6">BG</text>
-<text class="lbl" data-lbl="ES" x="116.0" y="504.9">ES</text>
+<text class="lbl" data-lbl="PT" x="34.8" y="505.8">PT</text>
 <text class="lbl" data-lbl="FR" x="197.7" y="415.7">FR</text>
-<text class="lbl" data-lbl="EE" x="439.1" y="213.1">EE</text>
-<text class="lbl" data-lbl="LT" x="429.6" y="274.7">LT</text>
-<text class="lbl" data-lbl="IT" x="312.8" y="500.7">IT</text>
-<text class="lbl" data-lbl="BE" x="223.6" y="356.5">BE</text>
-<text class="lbl" data-lbl="CZ" x="348.9" y="374.8">CZ</text>
+<text class="lbl" data-lbl="HU" x="391.4" y="418.7">HU</text>
+<text class="lbl" data-lbl="HR" x="349.3" y="468.9">HR</text>
 <text class="lbl" data-lbl="IE" x="111.4" y="272.3">IE</text>
+<text class="lbl" data-lbl="ES" x="116.0" y="504.9">ES</text>
+<text class="lbl" data-lbl="PL" x="387.9" y="334.5">PL</text>
+<text class="lbl" data-lbl="FI" x="437.1" y="105.5">FI</text>
+<text class="lbl" data-lbl="IT" x="312.8" y="500.7">IT</text>
+<text class="lbl" data-lbl="BG" x="473.1" y="488.6">BG</text>
 <text class="lbl" data-lbl="DE" x="293.7" y="350.6">DE</text>
 <text class="lbl" data-lbl="SE" x="342.4" y="158.2">SE</text>
-<text class="lbl" data-lbl="PT" x="34.8" y="505.8">PT</text>
-<text class="lbl" data-lbl="DK" x="289.8" y="263.6">DK</text>
-<text class="lbl" data-lbl="PL" x="387.9" y="334.5">PL</text>
-<text class="lbl" data-lbl="GR" x="431.9" y="552.8">GR</text>
 <text class="lbl" data-lbl="LV" x="447.3" y="243.2">LV</text>
+<text class="lbl" data-lbl="SI" x="338.4" y="439.2">SI</text>
+<text class="lbl" data-lbl="EE" x="439.1" y="213.1">EE</text>
+<text class="lbl" data-lbl="AT" x="340.1" y="411.2">AT</text>
+<text class="lbl" data-lbl="GR" x="431.9" y="552.8">GR</text>
+<text class="lbl" data-lbl="RO" x="460.0" y="432.1">RO</text>
+<text class="lbl" data-lbl="BE" x="223.6" y="356.5">BE</text>
+<text class="lbl" data-lbl="NL" x="234.8" y="326.8">NL</text>
+<text class="lbl" data-lbl="CZ" x="348.9" y="374.8">CZ</text>
+<text class="lbl" data-lbl="DK" x="289.8" y="263.6">DK</text>
+<text class="lbl" data-lbl="LT" x="429.6" y="274.7">LT</text>
 </g><g class="markers">
 <line class="lead" x1="242.7" y1="365.5" x2="250.2" y2="369.0"/>
 <line class="lead" x1="334.8" y1="612.9" x2="334.8" y2="621.9"/>
@@ -211,22 +221,22 @@ footer a{color:inherit}
       <div class="tip" id="tip" role="status"></div>
     </div>
     <div class="legend">
-      <span><i class="sw"></i>Sem seleção</span>
-      <span><i class="sw yes"></i>A favor</span>
-      <span><i class="sw appr"></i>Já aprovou o TAD a nível nacional</span>
-      <span><i class="sw non"></i>Fora da UE (não vota)</span>
+      <span><i class="sw"></i><span data-i18n="lgNone">Sem seleção</span></span>
+      <span><i class="sw yes"></i><span data-i18n="lgYes">A favor</span></span>
+      <span><i class="sw appr"></i><span data-i18n="lgAppr">Já aprovou o TAD a nível nacional</span></span>
+      <span><i class="sw non"></i><span data-i18n="lgNon">Fora da UE (não vota)</span></span>
     </div>
   </div>
 
   <aside class="panel">
-    <h2>Requisitos</h2>
+    <h2 data-i18n="req">Requisitos</h2>
     <div class="req">
-      <div class="row"><span class="k">Países a favor <small>(mín. 15 de 27)</small></span><span class="v num"><span id="cnt">0</span> <small>/ 15</small></span></div>
+      <div class="row"><span class="k"><span data-i18n="kCountries">Países a favor</span> <small data-i18n="kCountriesMin">(mín. 15 de 27)</small></span><span class="v num"><span id="cnt">0</span> <small>/ 15</small></span></div>
       <div class="bar" id="barC"><i></i><b style="left:calc(15/27*100% - 1px)"></b></div>
       <div class="miss" id="missC"></div>
     </div>
     <div class="req">
-      <div class="row"><span class="k">População da UE <small>(mín. 65%)</small></span><span class="v num"><span id="pop">0,0%</span> <small>/ 65%</small></span></div>
+      <div class="row"><span class="k"><span data-i18n="kPop">População da UE</span> <small data-i18n="kPopMin">(mín. 65%)</small></span><span class="v num"><span id="pop">0,0%</span> <small>/ 65%</small></span></div>
       <div class="bar" id="barP"><i></i><b style="left:65%"></b></div>
       <div class="miss" id="missP"></div>
     </div>
@@ -236,24 +246,25 @@ footer a{color:inherit}
       <p class="note" id="vNote"></p>
     </div>
     <div class="btns">
-      <button class="primary" id="bAppr">Selecionar países que já aprovaram o FSD</button>
-      <button id="bAll">Selecionar todos</button>
-      <button id="bClear">Limpar</button>
+      <button class="primary" id="bAppr" data-i18n="bAppr">Selecionar países que já aprovaram o FSD</button>
+      <button id="bAll" data-i18n="bAll">Selecionar todos</button>
+      <button id="bClear" data-i18n="bClear">Limpar</button>
     </div>
-    <div class="rules">
+    <div class="rules" data-i18n="rules">
       <p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>
       <p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>
       <p>A ordem de trabalhos do TCMV diz “with possible vote”: a votação pode acontecer a 15 de dezembro, mas não é garantida.</p>
+    </div>
     </div>
   </aside>
 </div>
 
 <section class="list">
-  <h2>Os 27 Estados-Membros</h2>
+  <h2 data-i18n="listH">Os 27 Estados-Membros</h2>
   <div class="grid" id="list"></div>
 </section>
 
-<footer>
+<footer data-i18n="footer">
   <h3>Fontes e dados</h3>
   <ul>
     <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
@@ -269,6 +280,9 @@ footer a{color:inherit}
 <script>
 const EU_TOTAL = 452162974;
 // code, nome, população (Decisão 2025/2427), aprovou nacionalmente
+const EN_NAMES = {DE:"Germany",FR:"France",IT:"Italy",ES:"Spain",PL:"Poland",RO:"Romania",NL:"Netherlands",BE:"Belgium",
+ CZ:"Czechia",PT:"Portugal",SE:"Sweden",GR:"Greece",HU:"Hungary",AT:"Austria",BG:"Bulgaria",DK:"Denmark",FI:"Finland",
+ SK:"Slovakia",IE:"Ireland",HR:"Croatia",LT:"Lithuania",SI:"Slovenia",LV:"Latvia",EE:"Estonia",CY:"Cyprus",LU:"Luxembourg",MT:"Malta"};
 const C = [
  ["DE","Alemanha",83502300,0],["FR","França",68635943,0],["IT","Itália",59635202,1],["ES","Espanha",49093546,0],
  ["PL","Polónia",37475594,0],["RO","Roménia",19036031,0],["NL","Países Baixos",18191086,1],["BE","Bélgica",11900123,1],
@@ -277,27 +291,117 @@ const C = [
  ["FI","Finlândia",5626971,1],["SK","Eslováquia",5456246,1],["IE","Irlanda",5440278,0],["HR","Croácia",3874350,1],
  ["LT","Lituânia",2890664,1],["SI","Eslovénia",2130850,1],["LV","Letónia",1860565,1],["EE","Estónia",1369995,1],
  ["CY","Chipre",982966,0],["LU","Luxemburgo",680084,0],["MT","Malta",574250,0]
-].map(([code,name,pop,appr])=>({code,name,pop,appr:!!appr}));
+].map(([code,name,pop,appr])=>({code,name:{pt:name,en:EN_NAMES[code]},pop,appr:!!appr}));
+const sel = new Set(C.filter(c=>c.appr).map(c=>c.code)); // por defeito: os que já aprovaram
 const byCode = Object.fromEntries(C.map(c=>[c.code,c]));
-const sel = new Set();
 const pct = p => p / EU_TOTAL * 100;
-const f1 = x => x.toLocaleString('pt-PT',{minimumFractionDigits:1,maximumFractionDigits:1});
-const f2 = x => x.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2});
-const f0 = x => x.toLocaleString('pt-PT');
+let lang = 'pt';
+const loc = () => lang==='pt' ? 'pt-PT' : 'en-GB';
+const f1 = x => x.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2 = x => x.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0 = x => x.toLocaleString(loc());
+const nm = c => c.name[lang];
+
+const T = {
+ pt: {
+  desc: 'Mapa interativo da votação do Tesla Assisted Driving (FSD) no comité TCMV a 15 de dezembro de 2026: 15 países e 65% da população da UE.',
+  sub: 'Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.',
+  lgNone:'Sem seleção', lgYes:'A favor', lgAppr:'Já aprovou o TAD a nível nacional', lgNon:'Fora da UE (não vota)',
+  req:'Requisitos', kCountries:'Países a favor', kCountriesMin:'(mín. 15 de 27)', kPop:'População da UE', kPopMin:'(mín. 65%)',
+  bAppr:'Selecionar países que já aprovaram o FSD', bAll:'Selecionar todos', bClear:'Limpar',
+  rules: '<p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>\n<p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>\n<p>A ordem de trabalhos do TCMV diz “with possible vote”: a votação pode acontecer a 15 de dezembro, mas não é garantida.</p>',
+  listH:'Os 27 Estados-Membros', tag:'já aprovou',
+  footer: `<h3>Fontes e dados</h3>
+  <ul>
+    <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
+    <li><b>Data e ordem de trabalhos:</b> <a href="https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">ordem de trabalhos provisória da 120.ª reunião do TCMV, 15.12.2026</a>, ponto 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>.</li>
+    <li><b>Países que já aprovaram o TAD a nível nacional (12):</b> Países Baixos (RDW, aprovação provisória de 10.04.2026) e os que reconheceram essa aprovação: Lituânia (20.05), Estónia (29.05), Dinamarca (09.06), Bélgica (10.06), Eslovénia (07.09), Chéquia (21.09), Croácia (29.09), Eslováquia (16.10), Letónia (26.10), Finlândia (10.11) e Itália (19–20.11.2026). Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (atualizado 04.12.2026)</a>. Reconhecer a aprovação neerlandesa não obriga a votar a favor no TCMV (a Finlândia disse-o expressamente).</li>
+    <li><b>Posições declaradas, sem aprovação nacional:</b> a França anunciou a 04.12.2026 que votará a favor (<a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">ministério francês dos Transportes</a>). A Alemanha apoia uma aprovação europeia rápida, mas não reconheceu a aprovação neerlandesa. A Suécia recomendou votar contra se o sistema puder exceder os limites de velocidade.</li>
+    <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
+  </ul>
+  Dados revistos a 7 de dezembro de 2026. Página não oficial.`,
+  countriesOk:'Requisito de países atingido.', countriesMiss: n => `Faltam ${n} ${n===1?'país':'países'}.`,
+  popOk:'Requisito de população atingido.', popMiss: (pp, hab) => `Faltam ${pp} pontos percentuais (${hab} habitantes).`,
+  approved:'Aprovado', notApproved:'Não aprovado',
+  vBase: (n,p) => `${n} ${n===1?'país':'países'} a favor, com ${p}% da população. Os dois requisitos estão cumpridos.`,
+  vBlock: (n,p,out) => `${n} países a favor, mas só ${p}% da população. Passa na mesma: os ${out} países restantes são menos de 4 e não formam minoria de bloqueio.`,
+  vFail: (n,p,m) => `${n} ${n===1?'país':'países'} a favor, com ${p}% da população. Falta: ${m.join(' e ')}.`,
+  missN: n => `${n} ${n===1?'país':'países'}`, missP: pp => `${pp} pontos percentuais de população`,
+  outNote: (out,p,block) => `Fora da seleção: ${out} ${out===1?'país':'países'}, ${p}% da população` + (block ? ' (minoria de bloqueio possível).' : '.'),
+  tipPop: p => `${p}% da população da UE`, tipAppr:' · já aprovou o TAD', tipYes:' · a favor',
+ },
+ en: {
+  desc: 'Interactive map of the Tesla Assisted Driving (FSD) vote in the EU TCMV committee on 15 December 2026: 15 countries and 65% of the EU population.',
+  sub: 'EU vote on <b>Tesla Assisted Driving</b> (formerly FSD Supervised) in the TCMV committee, <b>15 December 2026</b>. Click countries to mark who votes in favour and watch the requirements change.',
+  lgNone:'Not selected', lgYes:'In favour', lgAppr:'Already approved TAD nationally', lgNon:'Outside the EU (no vote)',
+  req:'Requirements', kCountries:'Countries in favour', kCountriesMin:'(min. 15 of 27)', kPop:'EU population', kPopMin:'(min. 65%)',
+  bAppr:'Select countries that have already approved FSD', bAll:'Select all', bClear:'Clear',
+  rules: '<p><b>Rule:</b> qualified majority. At least 55% of the Member States, i.e. 15 of 27, representing at least 65% of the EU population (Art. 16(4) TEU, applied to the TCMV through the examination procedure of Regulation (EU) No 182/2011).</p>\n<p><b>Blocking minority:</b> it only blocks if it includes at least 4 countries. If 24 or more countries vote in favour, the proposal passes even if they are below 65% of the population. Abstentions count as votes against.</p>\n<p>The TCMV agenda says “with possible vote”: the vote may take place on 15 December, but it is not guaranteed.</p>',
+  listH:'The 27 Member States', tag:'already approved',
+  footer: `<h3>Sources and data</h3>
+  <ul>
+    <li><b>Population:</b> official figures for qualified-majority voting in 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Council Decision (EU, Euratom) 2025/2427</a> (Annex III to the Rules of Procedure; EU-27 = 452,162,974; 65% threshold = 293,905,933). The 2027 figures only apply from 1 January 2027.</li>
+    <li><b>Date and agenda:</b> <a href="https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">draft agenda of the 120th TCMV meeting, 15.12.2026</a>, item 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>.</li>
+    <li><b>Countries that have already approved TAD nationally (12):</b> the Netherlands (RDW, provisional approval on 10.04.2026) and those that recognised that approval: Lithuania (20.05), Estonia (29.05), Denmark (09.06), Belgium (10.06), Slovenia (07.09), Czechia (21.09), Croatia (29.09), Slovakia (16.10), Latvia (26.10), Finland (10.11) and Italy (19–20.11.2026). Sources: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (updated 04.12.2026)</a>. Recognising the Dutch approval does not commit a country to voting in favour in the TCMV (Finland said so explicitly).</li>
+    <li><b>Stated positions, without national approval:</b> France announced on 04.12.2026 that it will vote in favour (<a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">French Ministry of Transport</a>). Germany supports a swift EU-wide approval but has not recognised the Dutch approval. Sweden recommended voting against if the system can exceed speed limits.</li>
+    <li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus is shown as a circle in the bottom-right corner; Luxembourg and Malta have circles to make tapping easier.</li>
+  </ul>
+  Data checked on 7 December 2026. Unofficial page.`,
+  countriesOk:'Country requirement met.', countriesMiss: n => `${n} more ${n===1?'country':'countries'} needed.`,
+  popOk:'Population requirement met.', popMiss: (pp, hab) => `${pp} percentage points needed (${hab} inhabitants).`,
+  approved:'Approved', notApproved:'Not approved',
+  vBase: (n,p) => `${n} ${n===1?'country':'countries'} in favour, with ${p}% of the population. Both requirements are met.`,
+  vBlock: (n,p,out) => `${n} countries in favour, but only ${p}% of the population. It passes anyway: the ${out} remaining countries are fewer than 4 and cannot form a blocking minority.`,
+  vFail: (n,p,m) => `${n} ${n===1?'country':'countries'} in favour, with ${p}% of the population. Missing: ${m.join(' and ')}.`,
+  missN: n => `${n} ${n===1?'country':'countries'}`, missP: pp => `${pp} percentage points of population`,
+  outNote: (out,p,block) => `Not selected: ${out} ${out===1?'country':'countries'}, ${p}% of the population` + (block ? ' (possible blocking minority).' : '.'),
+  tipPop: p => `${p}% of the EU population`, tipAppr:' · already approved TAD', tipYes:' · in favour',
+ }
+};
+
+// language: ?lang= > saved choice > browser language (Portuguese -> pt, otherwise en)
+function detectLang(){
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q==='en'||q==='pt') return q; } catch(e){}
+  try { const s = localStorage.getItem('tad-tracker:lang'); if (s==='en'||s==='pt') return s; } catch(e){}
+  const bl = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
+  return /^pt/i.test(bl) ? 'pt' : 'en';
+}
+lang = detectLang();
+
+function applyLang(){
+  const d = T[lang];
+  document.documentElement.lang = lang==='pt' ? 'pt-PT' : 'en';
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = d.desc;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v = d[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  document.querySelector('.lang').setAttribute('aria-label', lang==='pt' ? 'Idioma' : 'Language');
+  buildList();
+  for (const [code, els] of Object.entries(mapEls)) for (const el of els) el.setAttribute('aria-label', nm(byCode[code]));
+  render();
+}
+function setLang(l, save){
+  lang = l;
+  if (save) { try { localStorage.setItem('tad-tracker:lang', l); } catch(e){} }
+  applyLang();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang, true)));
 
 const mapEls = {};
 document.querySelectorAll('#map [data-code]').forEach(el=>{(mapEls[el.dataset.code] ||= []).push(el);});
 
 // list
 const list = document.getElementById('list');
-const sorted = [...C].sort((a,b)=>a.name.localeCompare(b.name,'pt'));
 const listEls = {};
-for (const c of sorted){
-  const b = document.createElement('button');
-  b.className='li'; b.type='button'; b.setAttribute('aria-pressed','false');
-  b.innerHTML = `<i class="box"></i><span class="nm">${c.name}${c.appr?'<span class="tag">já aprovou</span>':''}</span><span class="pc">${f2(pct(c.pop))}%</span>`;
-  b.addEventListener('click',()=>toggle(c.code));
-  list.appendChild(b); listEls[c.code]=b;
+function buildList(){
+  const sorted = [...C].sort((a,b)=>nm(a).localeCompare(nm(b), loc()));
+  list.innerHTML = '';
+  for (const c of sorted){
+    const b = document.createElement('button');
+    b.className='li'; b.type='button'; b.setAttribute('aria-pressed', sel.has(c.code));
+    b.innerHTML = `<i class="box"></i><span class="nm">${nm(c)}${c.appr?`<span class="tag">${T[lang].tag}</span>`:''}</span><span class="pc">${f2(pct(c.pop))}%</span>`;
+    b.addEventListener('click',()=>toggle(c.code));
+    list.appendChild(b); listEls[c.code]=b;
+  }
 }
 
 function toggle(code){ sel.has(code)?sel.delete(code):sel.add(code); render(); }
@@ -321,31 +425,32 @@ function render(){
   bp.querySelector('i').style.width = Math.min(100,p)+'%';
   bc.classList.toggle('ok', n>=15);
   bp.classList.toggle('ok', p>=65);
-  document.getElementById('missC').textContent = n>=15 ? 'Requisito de países atingido.' : `Faltam ${15-n} ${15-n===1?'país':'países'}.`;
-  document.getElementById('missP').textContent = p>=65 ? 'Requisito de população atingido.' : `Faltam ${f1(65-p)} pontos percentuais (${f0(Math.ceil(0.65*EU_TOTAL - pop))} habitantes).`;
+  const d = T[lang];
+  document.getElementById('missC').textContent = n>=15 ? d.countriesOk : d.countriesMiss(15-n);
+  document.getElementById('missP').textContent = p>=65 ? d.popOk : d.popMiss(f1(65-p), f0(Math.ceil(0.65*EU_TOTAL - pop)));
 
   const base = n>=15 && p>=65;
   const viaBlock = !base && n>=15 && out < 4; // minoria de bloqueio precisa de >= 4 países
   const pass = base || viaBlock;
   const v = document.getElementById('verdict');
   v.classList.toggle('pass',pass); v.classList.toggle('fail',!pass);
-  document.getElementById('vBig').textContent = pass ? 'Aprovado' : 'Não aprovado';
+  document.getElementById('vBig').textContent = pass ? d.approved : d.notApproved;
   let txt;
-  if (base) txt = `${n} países a favor, com ${f1(p)}% da população. Os dois requisitos estão cumpridos.`;
-  else if (viaBlock) txt = `${n} países a favor, mas só ${f1(p)}% da população. Passa na mesma: os ${out} países restantes são menos de 4 e não formam minoria de bloqueio.`;
+  if (base) txt = d.vBase(n, f1(p));
+  else if (viaBlock) txt = d.vBlock(n, f1(p), out);
   else {
-    const m=[]; if (n<15) m.push(`${15-n} ${15-n===1?'país':'países'}`); if (p<65) m.push(`${f1(65-p)} pontos percentuais de população`);
-    txt = `${n} ${n===1?'país':'países'} a favor, com ${f1(p)}% da população. Falta: ${m.join(' e ')}.`;
+    const m=[]; if (n<15) m.push(d.missN(15-n)); if (p<65) m.push(d.missP(f1(65-p)));
+    txt = d.vFail(n, f1(p), m);
   }
   document.getElementById('vTxt').textContent = txt;
-  document.getElementById('vNote').textContent = `Fora da seleção: ${out} ${out===1?'país':'países'}, ${f1(outPop)}% da população` + (out>=4 && outPop>35 ? ' (minoria de bloqueio possível).' : '.');
+  document.getElementById('vNote').textContent = d.outNote(out, f1(outPop), out>=4 && outPop>35);
 }
 
 // map interactions
 const tip = document.getElementById('tip'), box = document.getElementById('mapbox');
 function showTip(code, x, y){
   const c = byCode[code]; if(!c) return;
-  tip.innerHTML = `${c.name}<small>${f2(pct(c.pop))}% da população da UE${c.appr?' · já aprovou o TAD':''}${sel.has(code)?' · a favor':''}</small>`;
+  tip.innerHTML = `${nm(c)}<small>${T[lang].tipPop(f2(pct(c.pop)))}${c.appr?T[lang].tipAppr:''}${sel.has(code)?T[lang].tipYes:''}</small>`;
   const r = box.getBoundingClientRect();
   let lx = x - r.left, ly = y - r.top;
   tip.classList.add('on');
@@ -359,7 +464,6 @@ let tipTimer;
 for (const [code, els] of Object.entries(mapEls)){
   for (const el of els){
     el.setAttribute('tabindex','0'); el.setAttribute('role','button');
-    el.setAttribute('aria-label', byCode[code].name);
     el.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
     el.addEventListener('pointermove', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
     el.addEventListener('pointerleave', e=>{ if(e.pointerType==='mouse') hideTip(); });
@@ -379,7 +483,7 @@ for (const [code, els] of Object.entries(mapEls)){
 document.getElementById('bAppr').addEventListener('click',()=>{ sel.clear(); C.forEach(c=>{ if(c.appr) sel.add(c.code); }); render(); });
 document.getElementById('bAll').addEventListener('click',()=>{ C.forEach(c=>sel.add(c.code)); render(); });
 document.getElementById('bClear').addEventListener('click',()=>{ sel.clear(); render(); });
-render();
+applyLang();
 </script>
 </body>
 </html>

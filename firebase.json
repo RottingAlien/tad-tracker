@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "site": "tad-tracker",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "tools/**",
+      "README.md",
+      "shot.mjs"
+    ]
+  }
+}
