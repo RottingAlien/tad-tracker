@@ -119,6 +119,15 @@ footer h3{font-size:13px;margin:0 0 6px;color:var(--ink);font-weight:600}
 footer ul{margin:0 0 10px;padding-left:18px}
 footer li{margin:0 0 3px}
 footer a{color:inherit}
+
+/* bottom sections: align to main column; sources at comfortable reading width */
+.wrap + .wrap{padding-top:0}
+section.list h2{max-width:none}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;align-items:start}
+footer ul{margin:0}
+footer li{margin:0 0 9px;line-height:1.5}
+footer .meta{margin-top:10px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -177,6 +186,7 @@ footer a{color:inherit}
   </aside>
 </div>
 
+<div class="wrap">
 <section class="list">
   <h2 data-i18n="listH">Os 27 Estados-Membros</h2>
   <div class="grid" id="list"></div>
@@ -230,14 +240,19 @@ const T = {
   rules: '<p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>\n<p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>\n<p>A ordem de trabalhos do TCMV diz “with possible vote”: a votação pode acontecer a 15 de dezembro, mas não é garantida.</p>',
   listH:'Os 27 Estados-Membros', tag:'já aprovou',
   footer: `<h3>Fontes e dados</h3>
+  <div class="cols">
   <ul>
     <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
     <li><b>Data e ordem de trabalhos:</b> <a href="https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">ordem de trabalhos provisória da 120.ª reunião do TCMV, 15.12.2026</a>, ponto 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>.</li>
     <li><b>Países que já aprovaram o TAD a nível nacional (12):</b> Países Baixos (RDW, aprovação provisória de 10.04.2026) e os que reconheceram essa aprovação: Lituânia (20.05), Estónia (29.05), Dinamarca (09.06), Bélgica (10.06), Eslovénia (07.09), Chéquia (21.09), Croácia (29.09), Eslováquia (16.10), Letónia (26.10), Finlândia (10.11) e Itália (19–20.11.2026). Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (atualizado 04.12.2026)</a>. Reconhecer a aprovação neerlandesa não obriga a votar a favor no TCMV (a Finlândia disse-o expressamente).</li>
+  </ul>
+  <ul>
     <li><b>Posições declaradas, sem aprovação nacional:</b> a França anunciou a 04.12.2026 que votará a favor (<a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">ministério francês dos Transportes</a>). A Alemanha apoia uma aprovação europeia rápida, mas não reconheceu a aprovação neerlandesa. A Suécia recomendou votar contra se o sistema puder exceder os limites de velocidade.</li>
     <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
   </ul>
-  Dados revistos a 7 de dezembro de 2026. Página não oficial.`,
+  </div>
+  <div class="meta">Dados revistos a 7 de dezembro de 2026. Página não oficial.</div>
+`,
   countriesOk:'Requisito de países atingido.', countriesMiss: n => `Faltam ${n} ${n===1?'país':'países'}.`,
   popOk:'Requisito de população atingido.', popMiss: (pp, hab) => `Faltam ${pp} pontos percentuais (${hab} habitantes).`,
   approved:'Aprovado', notApproved:'Não aprovado',
@@ -257,14 +272,19 @@ const T = {
   rules: '<p><b>Rule:</b> qualified majority. At least 55% of the Member States, i.e. 15 of 27, representing at least 65% of the EU population (Art. 16(4) TEU, applied to the TCMV through the examination procedure of Regulation (EU) No 182/2011).</p>\n<p><b>Blocking minority:</b> it only blocks if it includes at least 4 countries. If 24 or more countries vote in favour, the proposal passes even if they are below 65% of the population. Abstentions count as votes against.</p>\n<p>The TCMV agenda says “with possible vote”: the vote may take place on 15 December, but it is not guaranteed.</p>',
   listH:'The 27 Member States', tag:'already approved',
   footer: `<h3>Sources and data</h3>
+  <div class="cols">
   <ul>
     <li><b>Population:</b> official figures for qualified-majority voting in 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Council Decision (EU, Euratom) 2025/2427</a> (Annex III to the Rules of Procedure; EU-27 = 452,162,974; 65% threshold = 293,905,933). The 2027 figures only apply from 1 January 2027.</li>
     <li><b>Date and agenda:</b> <a href="https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">draft agenda of the 120th TCMV meeting, 15.12.2026</a>, item 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>.</li>
     <li><b>Countries that have already approved TAD nationally (12):</b> the Netherlands (RDW, provisional approval on 10.04.2026) and those that recognised that approval: Lithuania (20.05), Estonia (29.05), Denmark (09.06), Belgium (10.06), Slovenia (07.09), Czechia (21.09), Croatia (29.09), Slovakia (16.10), Latvia (26.10), Finland (10.11) and Italy (19–20.11.2026). Sources: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (updated 04.12.2026)</a>. Recognising the Dutch approval does not commit a country to voting in favour in the TCMV (Finland said so explicitly).</li>
+  </ul>
+  <ul>
     <li><b>Stated positions, without national approval:</b> France announced on 04.12.2026 that it will vote in favour (<a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">French Ministry of Transport</a>). Germany supports a swift EU-wide approval but has not recognised the Dutch approval. Sweden recommended voting against if the system can exceed speed limits.</li>
     <li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus is shown as a circle in the bottom-right corner; Luxembourg and Malta have circles to make tapping easier.</li>
   </ul>
-  Data checked on 7 December 2026. Unofficial page.`,
+  </div>
+  <div class="meta">Data checked on 7 December 2026. Unofficial page.</div>
+`,
   countriesOk:'Country requirement met.', countriesMiss: n => `${n} more ${n===1?'country':'countries'} needed.`,
   popOk:'Population requirement met.', popMiss: (pp, hab) => `${pp} percentage points needed (${hab} inhabitants).`,
   approved:'Approved', notApproved:'Not approved',
