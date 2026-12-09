@@ -11,4 +11,4 @@ Página: https://tad-tracker.web.app
 - Mapa: Natural Earth 1:50m (domínio público).
 - `tools/build.py` gera o `index.html` a partir de `tools/template.html` e `tools/map.json`.
 
-Página não oficial. Dados revistos a 7 de dezembro de 2026.
+Página não oficial. Dados revistos a 9 de dezembro de 2026.
