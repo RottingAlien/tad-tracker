@@ -183,14 +183,14 @@ var STEPS = [
   pt:{t:'Votação no TCMV aprovada', when:'15 de dezembro de 2026', d:'Maioria qualificada a favor, confirmada por uma porta-voz da Comissão Europeia.'},
   en:{t:'TCMV vote approved', when:'15 December 2026', d:'Qualified majority in favour, confirmed by a European Commission spokesperson.'}},
  {st:'next',
-  pt:{t:'A Comissão adota a decisão de execução', when:'Janeiro de 2027 (dia exato não indicado)', d:'A decisão autoriza os Países Baixos (RDW) a conceder a homologação UE ao sistema. O calendário é o indicado pela porta-voz da Comissão.'},
-  en:{t:'The Commission adopts the implementing decision', when:'January 2027 (exact day not given)', d:'The decision authorises the Netherlands (RDW) to grant the EU type-approval for the system. The timing is the one given by the Commission spokesperson.'}},
+  pt:{t:'A Comissão adota a decisão de execução', when:'Janeiro de 2027 (dia exato não indicado)', d:'A decisão autoriza os Países Baixos (RDW) a conceder a homologação UE ao sistema. O calendário é o indicado pela porta-voz da Comissão. Segundo a <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a>, depois da assinatura o ato é traduzido para todas as línguas oficiais da UE e publicado no Jornal Oficial da UE.'},
+  en:{t:'The Commission adopts the implementing decision', when:'January 2027 (exact day not given)', d:'The decision authorises the Netherlands (RDW) to grant the EU type-approval for the system. The timing is the one given by the Commission spokesperson. According to the <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a>, once signed the act is translated into all official EU languages and published in the Official Journal of the EU.'}},
  {st:'pending',
-  pt:{t:'A RDW concede a homologação UE', when:'Depois da decisão da Comissão · sem data', d:'A homologação é concedida pela autoridade neerlandesa ao abrigo da decisão da Comissão.'},
-  en:{t:'RDW grants the EU type-approval', when:'After the Commission decision · no date', d:'The approval is granted by the Dutch authority under the Commission decision.'}},
+  pt:{t:'A RDW altera a homologação existente', when:'Depois da publicação no Jornal Oficial · sem data', d:'A autoridade neerlandesa altera a homologação que já concedeu ao TAD, ao abrigo da decisão da Comissão. A <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a> descreve-o como um processo administrativo.'},
+  en:{t:'RDW amends the existing type-approval', when:'After publication in the Official Journal · no date', d:'The Dutch authority amends the type-approval it already granted to TAD, under the Commission decision. The <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a> describes this as an administrative process.'}},
  {st:'pending',
-  pt:{t:'Lançamento da Tesla na UE', when:'Sem data anunciada', d:'A Tesla diz que o lançamento começa quando a Comissão publicar a aprovação e que o software está pronto.'},
-  en:{t:'Tesla rollout across the EU', when:'No date announced', d:'Tesla says the rollout begins once the Commission publishes the approval, and that the software is ready.'}}
+  pt:{t:'Lançamento da Tesla na UE', when:'Sem data anunciada', d:'A Tesla diz que o lançamento começa quando a Comissão publicar a aprovação e que o software está pronto. Chega por atualização de software a modelos com HW4/AI4 ou superior (<a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a>).'},
+  en:{t:'Tesla rollout across the EU', when:'No date announced', d:'Tesla says the rollout begins once the Commission publishes the approval, and that the software is ready. It arrives as a software update for models with HW4/AI4 or later (<a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a>).'}}
 ];
 
 var T = {
@@ -206,7 +206,8 @@ var T = {
    '<li>Segundo a porta-voz da Comissão, a decisão significa que o sistema poderá ser usado em toda a UE, incluindo os países que ainda não o aprovaram a nível nacional (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
    '<li>É um sistema supervisionado: o condutor tem de se manter atento (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
    '<li>Segundo a <a href="https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update">RDW</a>, o TAD aplica-se a modelos Tesla equipados com hardware versão 4.0 (HW4) ou superior.</li>' +
-   '<li>O lançamento é feito pela Tesla e só começa depois de a Comissão publicar a aprovação.</li></ul>',
+   '<li>O lançamento é feito pela Tesla e só começa depois de a Comissão publicar a aprovação.</li>' +
+   '<li>A <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a> escreveu a 15 de dezembro que o TAD está aprovado para uso em toda a UE a partir dessa data, na sequência de uma decisão da Comissão. A porta-voz da Comissão disse que a decisão formal será adotada em janeiro de 2027.</li></ul>',
   availH:'Disponibilidade por país',
   availP:'Estado da aprovação do TAD nos 27 Estados-Membros. Mostra a aprovação, não significa que o sistema já esteja ativo em todos os carros desse país.',
   lgAppr:'Já aprovado a nível nacional', lgEu:'Chega com a homologação europeia', lgNon:'Fora da UE',
@@ -216,11 +217,11 @@ var T = {
   footer:'<h3>Fontes e dados</h3><div class="cols"><ul>' +
    '<li><b>Resultado da votação:</b> Tesla Europe, <a href="https://x.com/teslaeurope/status/2132784551839637855">anúncio do resultado</a> e <a href="https://x.com/teslaeurope/status/2132784660543390140">publicação sobre o lançamento</a>; <a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://news.bloomberglaw.com/artificial-intelligence/tesla-secures-approval-to-launch-assisted-driving-across-the-eu">Bloomberg</a></li>' +
    '<li><b>Calendário da Comissão (janeiro de 2027):</b> declaração da porta-voz da Comissão citada por <a href="https://x.com/SawyerMerritt/status/2132809190590533650">Sawyer Merritt no X</a> (<a href="https://x.com/TADWatcherDE/status/2132810210796347537">versão alemã, @TADWatcherDE</a>).</li>' +
-   '<li><b>Homologação UE:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explicação da homologação europeia</a>; projeto de decisão da Comissão D120043/01 no <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">registo de comitologia</a> (autoriza os Países Baixos a conceder a homologação UE).</li>' +
+   '<li><b>Homologação UE:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW, explicação de 15/12/2026 (próximos passos)</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explicação da homologação europeia</a>; projeto de decisão da Comissão D120043/01 no <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">registo de comitologia</a> (autoriza os Países Baixos a conceder a homologação UE).</li>' +
    '</ul><ul>' +
    '<li><b>Países com aprovação nacional (12):</b> Países Baixos (RDW) e os que reconheceram essa aprovação: Lituânia, Estónia, Dinamarca, Bélgica, Eslovénia, Chéquia, Croácia, Eslováquia, Letónia, Finlândia e Itália. Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC</a>, <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag</a>.</li>' +
    '<li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>' +
-   '</ul></div><div class="meta">Dados revistos a 15 de dezembro de 2026, 13:44 (hora de Lisboa). Página não oficial.</div>'
+   '</ul></div><div class="meta">Dados revistos a 15 de dezembro de 2026, 14:35 (hora de Lisboa). Página não oficial.</div>'
  },
  en: {
   desc:'Tesla Assisted Driving (supervised FSD) approved in the EU on 15 December 2026: what happens next and where it is already approved.',
@@ -234,7 +235,8 @@ var T = {
    '<li>According to the Commission spokesperson, the decision means the system can be used across the EU, including countries that have not yet approved it nationally (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
    '<li>It is a supervised system: the driver must stay attentive (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
    '<li>According to the <a href="https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update">RDW</a>, TAD applies to Tesla models equipped with hardware version 4.0 (HW4) or higher.</li>' +
-   '<li>The rollout is done by Tesla and only starts after the Commission publishes the approval.</li></ul>',
+   '<li>The rollout is done by Tesla and only starts after the Commission publishes the approval.</li>' +
+   '<li>The <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW</a> wrote on 15 December that TAD is approved for use throughout the EU from that date, following a decision by the European Commission. The Commission spokesperson said the formal decision will be adopted in January 2027.</li></ul>',
   availH:'Availability by country',
   availP:'Approval status of TAD in the 27 member states. It shows the approval, not that the system is already active in every car in that country.',
   lgAppr:'Already approved nationally', lgEu:'Arrives with EU type-approval', lgNon:'Outside the EU',
@@ -244,11 +246,11 @@ var T = {
   footer:'<h3>Sources and data</h3><div class="cols"><ul>' +
    '<li><b>Vote result:</b> Tesla Europe, <a href="https://x.com/teslaeurope/status/2132784551839637855">result announcement</a> and <a href="https://x.com/teslaeurope/status/2132784660543390140">rollout post</a>; <a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://news.bloomberglaw.com/artificial-intelligence/tesla-secures-approval-to-launch-assisted-driving-across-the-eu">Bloomberg</a></li>' +
    '<li><b>Commission timing (January 2027):</b> statement by the Commission spokesperson quoted by <a href="https://x.com/SawyerMerritt/status/2132809190590533650">Sawyer Merritt on X</a> (<a href="https://x.com/TADWatcherDE/status/2132810210796347537">German version, @TADWatcherDE</a>).</li>' +
-   '<li><b>EU type-approval:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explanation of the European type-approval</a>; draft Commission decision D120043/01 in the <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">comitology register</a> (authorises the Netherlands to grant the EU type-approval).</li>' +
+   '<li><b>EU type-approval:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">RDW, explanation of 15/12/2026 (next steps)</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explanation of the European type-approval</a>; draft Commission decision D120043/01 in the <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">comitology register</a> (authorises the Netherlands to grant the EU type-approval).</li>' +
    '</ul><ul>' +
    '<li><b>Countries with national approval (12):</b> the Netherlands (RDW) and those that recognised that approval: Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland and Italy. Sources: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC</a>, <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag</a>.</li>' +
    '<li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus appears in a circle at the bottom right; Luxembourg and Malta have circles to make them easier to tap.</li>' +
-   '</ul></div><div class="meta">Data reviewed on 15 December 2026, 13:44 (Lisbon time). Unofficial page.</div>'
+   '</ul></div><div class="meta">Data reviewed on 15 December 2026, 14:35 (Lisbon time). Unofficial page.</div>'
  }
 };
 
