@@ -133,6 +133,14 @@ footer ul{margin:0}
 footer li{margin:0 0 9px;line-height:1.5}
 footer .meta{margin-top:10px}
 @media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+.banner{display:flex;gap:14px;align-items:flex-start;background:#e3efe4;border:2px solid var(--good);border-left:8px solid var(--good);
+  padding:14px 18px;margin:0 0 20px;border-radius:4px}
+.banner .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--good);color:#fff;font-size:26px;line-height:44px;text-align:center;font-weight:700}
+.banner .bh{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(22px,3.2vw,32px);line-height:1.15;color:var(--good);font-weight:700;margin:0 0 4px}
+.banner .bs{font-size:15px;color:var(--ink);margin:0;max-width:90ch}
+.banner a{color:var(--good);font-weight:600}
+@media (max-width:520px){.banner{padding:12px 12px;gap:10px}.banner .ico{width:36px;height:36px;line-height:36px;font-size:21px}.banner .bs{font-size:14px}}
 </style>
 </head>
 <body>
@@ -145,6 +153,14 @@ footer .meta{margin-top:10px}
   </div>
   <div class="sub" data-i18n="sub">Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.</div>
 </header>
+
+<div class="banner" role="status">
+  <div class="ico" aria-hidden="true">✓</div>
+  <div data-i18n="banner">
+    <p class="bh">Aprovado! Os países da UE votaram a favor do TAD (FSD supervisionado) a 15 de dezembro de 2026</p>
+    <p class="bs">Segundo a <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> (10:27, hora de Lisboa). A folha de votação oficial da Comissão ainda está pendente; o <a href="https://x.com/teslaeurope/status/2132784660543390140">lançamento começa quando a Comissão publicar a aprovação</a>.</p>
+  </div>
+</div>
 
 <div class="layout">
   <div>
@@ -291,7 +307,7 @@ footer .meta{margin-top:10px}
     <li><b>Opinião pública (contexto, não é uma posição de voto):</b> um inquérito da Caliber a mais de 5000 adultos em seis países (Alemanha, França, Itália, Espanha, Bélgica e Países Baixos; junho a dezembro de 2026), divulgado em exclusivo pela Reuters a 11.12.2026, indica que 52% apoiam a chegada do sistema à Europa, 33% são contra e 14% não sabem; o apoio é mais baixo nos Países Baixos (42%) e na Bélgica (44%), onde o sistema já é usado, do que a média de 57% na Alemanha, França, Itália e Espanha. A mesma notícia refere que a Alemanha e a França aceitaram apoiar o sistema e que a Espanha se mantém à margem (<a href="https://www.channelnewsasia.com/business/exclusive-europeans-split-teslas-self-driving-tech-eu-vote-nears-6709951">Reuters, 11.12.2026</a>).</li>
     <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
   </ul>
-  Dados revistos a 15 de dezembro de 2026, 10:37 (hora de Lisboa). Página não oficial.
+  Dados revistos a 15 de dezembro de 2026, 10:44 (hora de Lisboa). Página não oficial.
 </footer>
 </div>
 
@@ -332,6 +348,7 @@ const T = {
   req:'Requisitos', kCountries:'Países a favor', kCountriesMin:'(mín. 15 de 27)', kPop:'População da UE', kPopMin:'(mín. 65%)',
   bAppr:'Selecionar países que já aprovaram o FSD', bAll:'Selecionar todos', bClear:'Limpar',
   rules: '<p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>\n<p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>\n<p><b>Resultado da votação de 15 de dezembro: aprovado, segundo a Tesla Europe.</b> Às 10:27 (hora de Lisboa) de 15.12.2026, a conta oficial da Tesla Europe no X anunciou: “EU countries have voted to approve Assisted Driving across the continent 🇪🇺” (“os países da UE votaram a favor da aprovação do Assisted Driving em todo o continente”) (<a href="https://x.com/teslaeurope/status/2132784551839637855">post da Tesla Europe</a>). Pouco depois, a Tesla Europe acrescentou que a disponibilização começa quando a Comissão Europeia publicar a aprovação e que o software está pronto (<a href="https://x.com/teslaeurope/status/2132784660543390140">segundo post</a>). Até agora, a Comissão Europeia e o registo de comitologia ainda não publicaram a folha de votação oficial, e não há contagem de votos nem sentido de voto de cada país divulgado. Antes da reunião, a ordem de trabalhos dizia apenas “with possible vote”.</p>\n<p><b>E agora, depois do sim?</b> A aprovação europeia não se aplica no próprio dia. Segundo a Traficom finlandesa, depois de uma votação favorável demora cerca de três semanas até a aprovação produzir efeitos em toda a UE (<a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom, 11.11.2026</a>). A RDW respondeu a um particular que a Tesla só pode avançar depois de a Comissão adotar a decisão, sem indicar data, e que em casos anteriores passaram 24 a 48 dias (<a href="https://x.com/TADWatcherDE/status/2130967757093052644">divulgado no X, 10.12.2026</a>). Até lá, cada país pode continuar a reconhecer a aprovação neerlandesa a nível nacional.</p>',
+  banner: '<p class="bh">Aprovado! Os países da UE votaram a favor do TAD (FSD supervisionado) a 15 de dezembro de 2026</p><p class="bs">Segundo a <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> (10:27, hora de Lisboa). A folha de votação oficial da Comissão ainda está pendente; o <a href="https://x.com/teslaeurope/status/2132784660543390140">lançamento começa quando a Comissão publicar a aprovação</a>.</p>',
   listH:'Os 27 Estados-Membros', tag:'já aprovou',
   pos:{yes:'anunciou voto a favor', lean:'apoia aprovação europeia, voto não anunciado', open:'voto não divulgado', conf:'diz que a posição é confidencial'},
   posNote:'As etiquetas de posição só mostram declarações públicas documentadas (ver fontes). Os países que já aprovaram o TAD a nível nacional não anunciaram publicamente o seu voto no TCMV, e reconhecer a aprovação neerlandesa não os obriga a votar a favor. A Alemanha apoia uma aprovação europeia rápida, mas não disse formalmente como vota. Sem etiqueta não significa oposição: significa apenas que não há declaração pública conhecida.',
@@ -348,7 +365,7 @@ const T = {
     <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
   </ul>
   </div>
-  <div class="meta">Dados revistos a 15 de dezembro de 2026, 10:37 (hora de Lisboa). Página não oficial.</div>
+  <div class="meta">Dados revistos a 15 de dezembro de 2026, 10:44 (hora de Lisboa). Página não oficial.</div>
 `,
   countriesOk:'Requisito de países atingido.', countriesMiss: n => `Faltam ${n} ${n===1?'país':'países'}.`,
   popOk:'Requisito de população atingido.', popMiss: (pp, hab) => `Faltam ${pp} pontos percentuais (${hab} habitantes).`,
@@ -367,6 +384,7 @@ const T = {
   req:'Requirements', kCountries:'Countries in favour', kCountriesMin:'(min. 15 of 27)', kPop:'EU population', kPopMin:'(min. 65%)',
   bAppr:'Select countries that have already approved FSD', bAll:'Select all', bClear:'Clear',
   rules: '<p><b>Rule:</b> qualified majority. At least 55% of the Member States, i.e. 15 of 27, representing at least 65% of the EU population (Art. 16(4) TEU, applied to the TCMV through the examination procedure of Regulation (EU) No 182/2011).</p>\n<p><b>Blocking minority:</b> it only blocks if it includes at least 4 countries. If 24 or more countries vote in favour, the proposal passes even if they are below 65% of the population. Abstentions count as votes against.</p>\n<p><b>Result of the 15 December vote: approved, according to Tesla Europe.</b> At 10:27 (Lisbon time) on 15.12.2026, the official Tesla Europe account on X announced: “EU countries have voted to approve Assisted Driving across the continent 🇪🇺” (<a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe post</a>). Shortly afterwards, Tesla Europe added that the rollout will begin once the European Commission publishes the approval and that the software is ready (<a href="https://x.com/teslaeurope/status/2132784660543390140">second post</a>). So far, the European Commission and the comitology register have not published the official voting sheet, and no vote count or country-by-country votes have been released. Before the meeting, the agenda only said “with possible vote”.</p>\n<p><b>What happens next, after the yes?</b> EU approval does not apply on the day itself. According to Finland’s Traficom, after a successful vote it takes about three weeks for the approval to take effect throughout the EU (<a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom, 11.11.2026</a>). The RDW told a member of the public that Tesla can only roll out once the Commission adopts the decision, giving no date, and that in earlier cases this took 24 to 48 days (<a href="https://x.com/TADWatcherDE/status/2130967757093052644">published on X, 10.12.2026</a>). Until then, each country can still recognise the Dutch approval nationally.</p>',
+  banner: '<p class="bh">Approved! EU countries voted in favour of TAD (supervised FSD) on 15 December 2026</p><p class="bs">According to <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> (10:27, Lisbon time). The official Commission voting sheet is still pending; <a href="https://x.com/teslaeurope/status/2132784660543390140">rollout starts once the Commission publishes the approval</a>.</p>',
   listH:'The 27 Member States', tag:'already approved',
   pos:{yes:'announced yes vote', lean:'supports EU approval, vote not announced', open:'vote not disclosed', conf:'says its position is confidential'},
   posNote:'The position labels only show documented public statements (see sources). Countries that have already approved TAD nationally have not publicly announced how they will vote in the TCMV, and recognising the Dutch approval does not commit them to voting in favour. Germany supports a swift EU-wide approval but has not formally said how it will vote. No label does not mean opposition: it only means there is no known public statement.',
@@ -383,7 +401,7 @@ const T = {
     <li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus is shown as a circle in the bottom-right corner; Luxembourg and Malta have circles to make tapping easier.</li>
   </ul>
   </div>
-  <div class="meta">Data checked on 15 December 2026, 10:37 (Lisbon time). Unofficial page.</div>
+  <div class="meta">Data checked on 15 December 2026, 10:44 (Lisbon time). Unofficial page.</div>
 `,
   countriesOk:'Country requirement met.', countriesMiss: n => `${n} more ${n===1?'country':'countries'} needed.`,
   popOk:'Population requirement met.', popMiss: (pp, hab) => `${pp} percentage points needed (${hab} inhabitants).`,
