@@ -4,138 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAD Tracker</title>
-<meta name="description" content="Mapa interativo da votação do Tesla Assisted Driving (FSD) no comité TCMV a 15 de dezembro de 2026: 15 países e 65% da população da UE.">
+<meta name="description" content="Tesla Assisted Driving (FSD supervisionado) aprovado na UE a 15 de dezembro de 2026: o que vem a seguir e onde já está aprovado.">
 <meta name="theme-color" content="#f3f0e8">
 <style>
 :root{
   --paper:#f3f0e8; --paper2:#e9e5da; --ink:#1d1c19; --muted:#6b665c; --line:#d3cdbf;
-  --sea:#d8e3e9; --land:#e4dfd3; --eu:#fbfaf6; --eu-line:#a9a294;
+  --sea:#d8e3e9; --land:#e4dfd3; --eu:#f0dcb6; --eu-line:#c9a96a;
   --yes:#1f5470; --yes-ink:#f7f5ef; --ok:#c4622d; --good:#2f6b45; --bad:#9a3b2e;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
-.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-.num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;
   border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
-h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  font-weight:400;font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.01em;margin:0;line-height:1}
+h2{font-size:24px;margin:0 0 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .sub{color:var(--muted);font-size:14px;max-width:520px}
+.sub b{color:var(--ink);font-weight:600}
 .brand{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .lang{display:inline-flex;border:1.5px solid var(--ink);align-self:center}
-.lang button{border:0;border-radius:0;padding:3px 9px;font-size:12.5px;letter-spacing:.06em;font-weight:600}
+.lang button{font:inherit;border:0;border-radius:0;background:transparent;color:var(--ink);cursor:pointer;padding:3px 9px;font-size:12.5px;letter-spacing:.06em;font-weight:600}
 .lang button+button{border-left:1.5px solid var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .lang button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
-.sub b{color:var(--ink);font-weight:600}
 
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:26px;align-items:start}
+.banner{display:flex;gap:14px;align-items:flex-start;background:#e3efe4;border:2px solid var(--good);border-left:8px solid var(--good);
+  padding:14px 18px;margin:0 0 28px;border-radius:4px}
+.banner .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--good);color:#fff;font-size:26px;line-height:44px;text-align:center;font-weight:700}
+.banner .bh{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(22px,3.2vw,32px);line-height:1.15;color:var(--good);font-weight:700;margin:0 0 4px}
+.banner .bs{margin:0;font-size:14.5px}
+.banner a{color:inherit}
+
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:28px 34px;align-items:start;margin-bottom:34px}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:26px}}
+
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;position:relative;padding-bottom:14px}
+.step:not(:last-child)::before{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.step .dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  border:2px solid #9a948a;color:var(--muted);background:var(--paper)}
+.step.done .dot{background:var(--good);border-color:var(--good);color:#fff}
+.step.next .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step .body{padding:3px 0 0}
+.step.next .body{background:#f8e9dc;border-left:4px solid var(--ok);padding:8px 12px;margin-top:-3px}
+.step .t{font-size:17px;font-weight:600;line-height:1.3;margin:0}
+.step.pending .t{color:#4a463f}
+.chip{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:1px 7px;border:1.5px solid;margin:0 8px 4px 0;vertical-align:1px}
+.done .chip{color:var(--good)} .next .chip{color:var(--ok)} .pending .chip{color:var(--muted)}
+.when{font-size:14px;font-weight:600;margin:3px 0 0}
+.step .d{font-size:14px;color:var(--muted);margin:2px 0 0}
+
+.mean ul{margin:0;padding-left:18px}
+.mean li{margin:0 0 10px;font-size:14.5px}
+.mean a{color:inherit}
+
+.avail p.lead{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:760px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:26px;align-items:start}
 @media (max-width:860px){.layout{grid-template-columns:1fr;gap:18px}}
-
 .mapbox{position:relative;background:var(--sea);border:1px solid var(--line)}
 svg#map{display:block;width:100%;height:auto;touch-action:manipulation}
 .other{fill:var(--land);stroke:#f4f7f8;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
-.cty{fill:var(--eu);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .12s}
-.cty.yes{fill:var(--yes)}
-.cty.appr{stroke:var(--ok);stroke-width:2.2}
+.cty{fill:var(--eu);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .12s}
+.cty.appr{fill:var(--yes)}
 .cty:focus{outline:none}
 .cty:focus-visible{stroke:var(--ink);stroke-width:2.4}
-@media (hover:hover){.cty:hover{fill:#e3edf2}.cty.yes:hover{fill:#2a6a8c}}
-.mk{cursor:pointer}
+@media (hover:hover){.cty:hover{fill:#e6c98f}.cty.appr:hover{fill:#2a6a8c}}
 .mk circle.dot{fill:var(--eu);stroke:#8d867a;stroke-width:1}
-.mk.yes circle.dot{fill:var(--yes);stroke:var(--yes)}
-.mk.appr circle.dot{stroke:var(--ok);stroke-width:2}
+.mk.appr circle.dot{fill:var(--yes);stroke:var(--yes)}
 .mk .lead{stroke:#8d867a;stroke-width:.7;pointer-events:none}
 .mk text{font-size:8px;fill:var(--ink);text-anchor:middle;pointer-events:none;font-weight:600}
-.mk.yes text{fill:var(--yes-ink)}
+.mk.appr text{fill:var(--yes-ink)}
 .mk:focus{outline:none}
 .mk:focus-visible circle.dot{stroke:var(--ink);stroke-width:2.4}
 .lbl{font-size:8.5px;fill:#3b3833;text-anchor:middle;pointer-events:none;font-weight:500}
-.lbl.yes{fill:#fff}
-
+.lbl.appr{fill:#fff}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:5px 8px;font-size:12.5px;
   line-height:1.3;white-space:nowrap;opacity:0;transition:opacity .1s;transform:translate(-50%,-115%);z-index:3}
 .tip.on{opacity:1}
 .tip small{display:block;color:#cfc9bd;font-size:11.5px}
-
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);padding:8px 2px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:14px;display:inline-block;border:1px solid #8d867a;background:var(--eu)}
-.sw.yes{background:var(--yes);border-color:var(--yes)}
-.sw.appr{border:2px solid var(--ok)}
-.sw.non{background:var(--land);border-color:var(--land)}
+.sw{width:14px;height:14px;display:inline-block;border:1px solid var(--eu-line);background:var(--eu);flex:none}
+.sw.appr{background:var(--yes);border-color:var(--yes)}
+.sw.non{background:var(--land);border-color:#cfc9bb}
 
-.panel{padding-top:0}
-@media (max-width:860px){.panel{border-top:2px solid var(--ink);padding-top:12px}}
-@media (min-width:861px){.panel{position:sticky;top:16px}}
-.panel h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;
-  font-size:22px;margin:0 0 12px}
-.req{margin:0 0 16px}
-.req .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.req .k{font-size:14px}
-.req .v{font-size:20px;font-weight:600;white-space:nowrap}
-.req .v small{font-size:14px;color:var(--muted);font-weight:400}
-.bar{position:relative;height:10px;background:var(--paper2);margin-top:6px;border:1px solid var(--line)}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--yes);transition:width .2s}
-.bar.ok i{background:var(--good)}
-.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.req .miss{font-size:13px;color:var(--muted);margin-top:4px}
-
-.verdict{border:1.5px solid var(--ink);padding:12px 14px;margin:6px 0 16px}
-.verdict .big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  font-size:28px;line-height:1.1}
-.verdict.pass{border-color:var(--good)} .verdict.pass .big{color:var(--good)}
-.verdict.fail .big{color:var(--bad)}
-.verdict p{margin:6px 0 0;font-size:14px}
-.verdict .note{color:var(--muted);font-size:13px}
-
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;font-size:14px;padding:9px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
-button.primary{background:var(--ink);color:var(--paper)}
-button:hover{background:var(--paper2)}
-button.primary:hover{background:#3a3833}
-button:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
-.rules{margin-top:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
-.rules p{margin:0 0 6px}
-
-section.list{margin-top:34px}
-section.list h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;font-size:22px;
-  margin:0 0 8px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 22px}
-.li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;
-  border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 2px;font-size:14px;border-radius:0}
-.li:hover{background:var(--paper2)}
-.li .box{width:14px;height:14px;border:1.5px solid #8d867a;background:var(--eu);display:inline-block}
-.li[aria-pressed="true"] .box{background:var(--yes);border-color:var(--yes)}
-.li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.li .tag{font-size:11px;color:var(--ok);border:1px solid var(--ok);padding:0 4px;margin-left:6px;white-space:nowrap}
-.li .pc{color:var(--muted);font-variant-numeric:tabular-nums}
+.groups h3{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.groups h3 + ul{margin-bottom:18px}
+.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px}
+.names li{border-bottom:1px solid var(--line);padding:5px 2px;font-size:14px;display:flex;align-items:center;gap:8px}
 
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--muted)}
 footer h3{font-size:13px;margin:0 0 6px;color:var(--ink);font-weight:600}
-footer ul{margin:0 0 10px;padding-left:18px}
-footer li{margin:0 0 3px}
 footer a{color:inherit}
-
-/* bottom sections: align to main column; sources at comfortable reading width */
-.wrap + .wrap{padding-top:0}
-section.list h2{max-width:none}
 footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;align-items:start}
-footer ul{margin:0}
+footer ul{margin:0;padding-left:18px}
 footer li{margin:0 0 9px;line-height:1.5}
 footer .meta{margin-top:10px}
 @media (max-width:760px){footer .cols{grid-template-columns:1fr}}
-
-.banner{display:flex;gap:14px;align-items:flex-start;background:#e3efe4;border:2px solid var(--good);border-left:8px solid var(--good);
-  padding:14px 18px;margin:0 0 20px;border-radius:4px}
-.banner .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--good);color:#fff;font-size:26px;line-height:44px;text-align:center;font-weight:700}
-.banner .bh{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:clamp(22px,3.2vw,32px);line-height:1.15;color:var(--good);font-weight:700;margin:0 0 4px}
-.banner .bs{font-size:15px;color:var(--ink);margin:0;max-width:90ch}
-.banner a{color:var(--good);font-weight:600}
-@media (max-width:520px){.banner{padding:12px 12px;gap:10px}.banner .ico{width:36px;height:36px;line-height:36px;font-size:21px}.banner .bs{font-size:14px}}
 </style>
 </head>
 <body>
@@ -146,20 +114,32 @@ footer .meta{margin-top:10px}
       <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </div>
-  <div class="sub" data-i18n="sub">Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.</div>
+  <div class="sub" data-i18n="sub"></div>
 </header>
 
 <div class="banner" role="status">
   <div class="ico" aria-hidden="true">✓</div>
-  <div data-i18n="banner">
-    <p class="bh">Aprovado! Os países da UE votaram a favor do TAD (FSD supervisionado) a 15 de dezembro de 2026</p><p class="bs">A <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> anunciou o resultado às 10:27 (hora de Lisboa), e uma porta-voz da Comissão Europeia confirmou que uma maioria qualificada votou a favor (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>). Segundo a Comissão, a decisão será adotada em janeiro de 2027 (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X</a>); o <a href="https://x.com/teslaeurope/status/2132784660543390140">lançamento começa quando a Comissão publicar a aprovação</a>. A folha de votação com os votos de cada país ainda não foi publicada.</p>
-  </div>
+  <div data-i18n="banner"></div>
 </div>
 
-<div class="layout">
-  <div>
-    <div class="mapbox" id="mapbox">
-      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 559.7 633.0" role="group" aria-label="Mapa da Europa">
+<div class="two">
+  <section>
+    <h2 data-i18n="nextH"></h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+  <aside class="mean">
+    <h2 data-i18n="meanH"></h2>
+    <div data-i18n="mean"></div>
+  </aside>
+</div>
+
+<section class="avail">
+  <h2 data-i18n="availH"></h2>
+  <p class="lead" data-i18n="availP"></p>
+  <div class="layout">
+    <div>
+      <div class="mapbox" id="mapbox">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 559.7 633.0" role="group" aria-label="Mapa da Europa">
 <!-- Mapa: Natural Earth 1:50m Admin 0 (domínio público) -->
 <g class="others">
 <path class="other" d="M156.7 315.3L147.1 322.5L139.8 320.1L135.9 319.9L134.1 322.3L131.5 322.5L129.9 325.7L125.5 328.9L119.3 332.4L115.4 333.4L115.4 334.8L117.7 334.5L119.5 336.6L120.8 336.6L122.5 334.9L126.1 333.5L132.3 333.3L135.8 337.3L137.1 337.4L141.8 331.5L146.5 331.2L152 334.7L153.1 334.3L156.3 335.7L157.2 335.4L156.8 333.6L162.4 334.5L164.7 333.7L164.1 332.2L170.3 336L176.8 336.5L181 338.3L187.7 336.6L189.7 337.1L191 335.2L195.2 333.6L196 330.6L190.4 329.5L188.3 328.7L187 326.6L185.8 326.7L191.1 325.9L191.6 323.9L190.2 322.9L196.1 322L196 319.7L198 319.7L200.3 317.9L203.4 310.3L203 307.1L199.6 303.4L192.4 301.3L189 303.4L186.9 301.2L191 297.5L190.8 294.3L186.3 287L182.8 285.7L186.8 286.3L190.2 289.3L188.5 281.6L190 280.2L185.6 272.3L180.9 267.7L180.3 251.9L177 245.1L173.3 242L171.1 241.4L168.7 242.2L163.8 239.7L162.4 237.9L166.1 240.1L170.5 238.2L173.6 237.9L174.1 236.9L172.3 235L168.2 234.5L175.7 232.9L180.1 228.6L187.2 218.9L185.4 214.7L176.6 213L173.5 211.6L166.3 212L169.9 208.6L168.5 207.6L169.4 205.9L178 201.7L180.8 196.7L168.2 195.5L168 194.4L165.7 194.8L164.3 193L162.5 194.3L161.9 198.3L158.9 197.8L157.4 200.4L158.7 204.3L154.7 203.1L152.4 206.3L153.2 208.8L150.8 209.5L150.4 211L151.7 214.1L150.8 216.2L147.3 218.8L148.3 220L143.9 221.2L145.3 222.1L145.5 224.5L147.3 225.6L152.7 223.1L147 230.7L143.9 237.8L145 238.3L142.4 240.8L140.3 244.9L141.2 245.9L142.4 245.1L145.9 239.1L146.8 235.3L151.9 232.4L148.9 234.6L148 237.6L153.3 234.2L152.4 235.9L154.3 238.5L152.2 237.9L151.3 238.8L150.2 241.7L151.3 245.6L145.2 253.2L144 252.9L143.8 255.2L145.1 258.7L146.8 256.3L149.2 258.6L152.2 257.8L153 259.2L154.7 259.7L159.4 257.9L164.4 259.1L162 259.3L159.5 261.1L157.3 264.3L157.1 266L159.5 272.8L162.7 272.7L161.4 276.3L159.4 277.9L160.2 280.1L157.8 283.5L158.6 286.6L160.1 287.7L158.4 287.4L157.4 285L156.3 285.2L156.4 287.7L153.4 285.5L149.4 285.1L144.1 286.5L138.3 291.1L144.7 290.9L143.5 296.1L144.2 297.5L141.5 300.7L138.5 302.2L130.3 303.6L128 305L128.6 308.4L130.5 310.4L134.2 309.4L136.4 310L139.1 312.2L137.2 313.3L140.9 313.9L143.5 317.8L146.2 318.9L156.7 315.3ZM208.5 164.3L208.1 166.4L208.8 166.7L209.6 164.2L208.5 164.3ZM207.4 166.3L206.7 165.5L205.6 167.4L206 169.3L207.4 166.3ZM204.5 167L201.7 168.4L202.7 169.1L202.7 171.6L200.1 171.8L201.1 174L202.7 174.8L201.4 179.4L205.9 170.3L204.9 170.5L204 169.4L204.5 167ZM164.7 334.6L161.6 335.8L165.3 337.8L167.1 336.6L164.7 334.6ZM186.9 187.5L189.4 187L187.7 186.7L186.9 187.5ZM186.4 187.6L184.8 184.9L184.1 184.9L185.3 188.3L186.4 187.6ZM183 188.9L180.9 187.8L180 190.4L180.9 190.1L180.9 191.5L184.4 192.7L184.5 191.4L182.4 190.4L183 188.9ZM183.1 193.8L181.9 193.6L182.3 195.2L183.1 193.8ZM180.7 193.7L180.2 191.6L179.1 191.3L179 192.5L180.7 193.7ZM144.9 281.8L142.2 281.6L141.8 283.8L143 286.4L147 284.4L146 284.2L144.9 281.8ZM147 245.3L147.5 241.5L146.9 240.4L145.9 240.6L145 244.2L147 245.3ZM131.2 266.2L134 263.7L136.3 263.7L137.3 262.2L136.4 261.7L137.1 258.9L138.3 261.2L138.8 260.3L138.5 257.2L135.5 256.7L138 254.2L136.1 246.3L133 244.9L128.2 244.5L126 246.3L125.1 245.2L123.3 245.8L120.2 249.6L116.4 249.6L117.3 251.8L112.8 252.9L114.3 257.8L116.3 259.8L118.9 260.9L123.1 257.1L124.4 261.1L125.5 262L125.1 264.2L128.6 264.7L131.2 266.2ZM147.4 204.7L142.1 207.3L142.5 208.8L144.3 210.1L144.8 212.5L147.3 213.3L147.3 216.2L150.9 213.5L147 211.2L148.2 206.5L147.4 204.7ZM144.5 232.3L142.2 233L142.1 234.2L140.2 235.2L139.9 236.4L140.4 236.9L144.5 232.3ZM146.1 226L143.5 222.3L141.4 223.1L142.7 224.9L141.5 227.1L140 227.8L145.2 228.4L146.1 226ZM139.8 234.4L136.8 234.8L135.2 237.2L137.4 236.4L137 239.4L139.3 238.5L139.8 234.4ZM152 193.4L152.5 191L146.7 192.9L146.5 194.9L144.2 193.4L143.3 194L143.5 196.5L142.6 197.1L143.9 199L141.3 200.2L141.6 201.2L148.2 198.5L148.7 197.7L147.5 197L150 196L152 193.4ZM143.5 216.7L143.9 215.1L142.8 215.3L143.5 216.7ZM138.9 222L140.4 221L139.6 220.9L138.9 222ZM139.5 202L137 201.7L136.3 202.4L138.9 204.6L140.2 203.3L139.5 202ZM137.2 207L136 206.4L134.9 210.7L136 211.1L137.2 207ZM133.9 213.1L133.6 212.3L132.9 212.3L132.8 213.3L133.9 213.1Z"/>
@@ -211,30 +191,30 @@ footer .meta{margin-top:10px}
 <path class="cty" data-code="BE" d="M225.4 336.6L222.2 337.8L219 335.9L217.3 336.4L216.8 334L215.3 334.2L207.1 337.3L207.2 341.3L209.4 344.5L212.5 343.9L213.6 348.4L217 349.9L217.5 353.1L220.5 353L222.7 354.9L222 359.8L226.1 360.4L229.6 357.5L228.8 360.8L229.3 363.9L233.6 366.5L235.8 369.7L239 369.6L240.3 367.9L238.9 364.9L239.3 363L242.5 359L243.9 360L244.8 358.1L247.1 356.9L247.1 354.5L245.4 353.1L246.2 351.9L243.9 348.9L241.2 348.4L240.2 346.8L242.9 342.2L239.4 338.9L236.6 338.6L235.1 335.1L232.9 335.9L232.1 334.3L230.7 335.3L229.4 334.2L228 334.8L228.1 335.9L226.2 335.3L225.4 336.6Z"/>
 <path class="cty" data-code="AT" d="M278.3 413.3L278.6 417.1L281.7 418.2L282 419.4L285 421.1L287.7 419L289.1 421.3L291.6 421.6L293.2 423L295.1 423.1L298.3 419.8L304.6 419.9L309.4 418.4L309.1 420.9L312.8 425.7L337.6 430.9L341.8 427.3L348.3 426.9L352.2 425.4L354.5 426L355.4 423.1L360.5 419.9L360.1 413.3L362.2 412.4L362.8 410.9L362.4 409.6L359.8 408.5L361.7 407.2L364.1 408.4L367.3 407.8L366.8 405.5L368.1 402.6L364.7 396L365.6 392.3L364.8 390.5L360.8 388.9L358.8 390L355.2 389.8L352.5 387.9L343 385.6L342.2 389.6L340.6 390L339.5 392.6L332.1 392.4L329.4 389.5L328.3 393.4L325.6 392.7L324.2 396.5L317.6 399.8L316.9 401.3L319.1 404.6L318.4 407.5L320.2 408.7L319.6 411.8L317.2 410.6L315.8 408.4L313.4 408.8L310.3 407.3L309.9 409L304.4 409.4L299.3 412L296.3 412.4L294.4 410L289.3 409.2L288.3 412.4L286 413.7L286.3 412.3L281.2 408.2L278.5 408.9L279.7 410L278.3 413.3Z"/>
 </g><g class="labels">
-<text class="lbl" data-lbl="NL" x="234.8" y="326.8">NL</text>
-<text class="lbl" data-lbl="FR" x="197.7" y="415.7">FR</text>
 <text class="lbl" data-lbl="SI" x="338.4" y="439.2">SI</text>
-<text class="lbl" data-lbl="HR" x="349.3" y="468.9">HR</text>
-<text class="lbl" data-lbl="SK" x="396.0" y="392.6">SK</text>
-<text class="lbl" data-lbl="LV" x="447.3" y="243.2">LV</text>
-<text class="lbl" data-lbl="DK" x="289.8" y="263.6">DK</text>
-<text class="lbl" data-lbl="ES" x="116.0" y="504.9">ES</text>
-<text class="lbl" data-lbl="EE" x="439.1" y="213.1">EE</text>
-<text class="lbl" data-lbl="CZ" x="348.9" y="374.8">CZ</text>
-<text class="lbl" data-lbl="AT" x="340.1" y="411.2">AT</text>
-<text class="lbl" data-lbl="BE" x="223.6" y="356.5">BE</text>
-<text class="lbl" data-lbl="FI" x="437.1" y="105.5">FI</text>
-<text class="lbl" data-lbl="DE" x="293.7" y="350.6">DE</text>
-<text class="lbl" data-lbl="HU" x="391.4" y="418.7">HU</text>
-<text class="lbl" data-lbl="BG" x="473.1" y="488.6">BG</text>
+<text class="lbl" data-lbl="FR" x="197.7" y="415.7">FR</text>
 <text class="lbl" data-lbl="SE" x="342.4" y="158.2">SE</text>
-<text class="lbl" data-lbl="LT" x="429.6" y="274.7">LT</text>
 <text class="lbl" data-lbl="PL" x="387.9" y="334.5">PL</text>
-<text class="lbl" data-lbl="RO" x="460.0" y="432.1">RO</text>
-<text class="lbl" data-lbl="PT" x="34.8" y="505.8">PT</text>
+<text class="lbl" data-lbl="DK" x="289.8" y="263.6">DK</text>
+<text class="lbl" data-lbl="FI" x="437.1" y="105.5">FI</text>
+<text class="lbl" data-lbl="AT" x="340.1" y="411.2">AT</text>
+<text class="lbl" data-lbl="ES" x="116.0" y="504.9">ES</text>
+<text class="lbl" data-lbl="BG" x="473.1" y="488.6">BG</text>
+<text class="lbl" data-lbl="HU" x="391.4" y="418.7">HU</text>
+<text class="lbl" data-lbl="CZ" x="348.9" y="374.8">CZ</text>
+<text class="lbl" data-lbl="LT" x="429.6" y="274.7">LT</text>
 <text class="lbl" data-lbl="IT" x="312.8" y="500.7">IT</text>
-<text class="lbl" data-lbl="IE" x="111.4" y="272.3">IE</text>
+<text class="lbl" data-lbl="LV" x="447.3" y="243.2">LV</text>
+<text class="lbl" data-lbl="RO" x="460.0" y="432.1">RO</text>
+<text class="lbl" data-lbl="DE" x="293.7" y="350.6">DE</text>
+<text class="lbl" data-lbl="BE" x="223.6" y="356.5">BE</text>
+<text class="lbl" data-lbl="EE" x="439.1" y="213.1">EE</text>
+<text class="lbl" data-lbl="SK" x="396.0" y="392.6">SK</text>
 <text class="lbl" data-lbl="GR" x="431.9" y="552.8">GR</text>
+<text class="lbl" data-lbl="IE" x="111.4" y="272.3">IE</text>
+<text class="lbl" data-lbl="NL" x="234.8" y="326.8">NL</text>
+<text class="lbl" data-lbl="HR" x="349.3" y="468.9">HR</text>
+<text class="lbl" data-lbl="PT" x="34.8" y="505.8">PT</text>
 </g><g class="markers">
 <line class="lead" x1="242.7" y1="365.5" x2="250.2" y2="369.0"/>
 <line class="lead" x1="334.8" y1="612.9" x2="334.8" y2="621.9"/>
@@ -242,282 +222,205 @@ footer .meta{margin-top:10px}
 <g class="mk" data-code="MT"><circle class="dot" cx="334.8" cy="621.9" r="9"/><text x="334.8" y="624.6999999999999">MT</text></g>
 <g class="mk" data-code="CY"><circle class="dot" cx="521.7" cy="618.0" r="9"/><text x="521.7" y="620.8">CY</text></g>
 </g></svg>
-      <div class="tip" id="tip" role="status"></div>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
+      <div class="legend">
+        <span><i class="sw appr"></i><span data-i18n="lgAppr"></span></span>
+        <span><i class="sw"></i><span data-i18n="lgEu"></span></span>
+        <span><i class="sw non"></i><span data-i18n="lgNon"></span></span>
+      </div>
     </div>
-    <div class="legend">
-      <span><i class="sw"></i><span data-i18n="lgNone">Sem seleção</span></span>
-      <span><i class="sw yes"></i><span data-i18n="lgYes">A favor</span></span>
-      <span><i class="sw appr"></i><span data-i18n="lgAppr">Já aprovou o TAD a nível nacional</span></span>
-      <span><i class="sw non"></i><span data-i18n="lgNon">Fora da UE (não vota)</span></span>
+    <div class="groups">
+      <h3><i class="sw appr"></i><span id="hAppr"></span></h3>
+      <ul class="names" id="lAppr"></ul>
+      <h3><i class="sw"></i><span id="hEu"></span></h3>
+      <ul class="names" id="lEu"></ul>
     </div>
   </div>
-
-  <aside class="panel">
-    <h2 data-i18n="req">Requisitos</h2>
-    <div class="req">
-      <div class="row"><span class="k"><span data-i18n="kCountries">Países a favor</span> <small data-i18n="kCountriesMin">(mín. 15 de 27)</small></span><span class="v num"><span id="cnt">0</span> <small>/ 15</small></span></div>
-      <div class="bar" id="barC"><i></i><b style="left:calc(15/27*100% - 1px)"></b></div>
-      <div class="miss" id="missC"></div>
-    </div>
-    <div class="req">
-      <div class="row"><span class="k"><span data-i18n="kPop">População da UE</span> <small data-i18n="kPopMin">(mín. 65%)</small></span><span class="v num"><span id="pop">0,0%</span> <small>/ 65%</small></span></div>
-      <div class="bar" id="barP"><i></i><b style="left:65%"></b></div>
-      <div class="miss" id="missP"></div>
-    </div>
-    <div class="verdict" id="verdict" aria-live="polite">
-      <div class="big" id="vBig"></div>
-      <p id="vTxt"></p>
-      <p class="note" id="vNote"></p>
-    </div>
-    <div class="btns">
-      <button class="primary" id="bAppr" data-i18n="bAppr">Selecionar países que já aprovaram o FSD</button>
-      <button id="bAll" data-i18n="bAll">Selecionar todos</button>
-      <button id="bClear" data-i18n="bClear">Limpar</button>
-    </div>
-    <div class="rules" data-i18n="rules">
-      <p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>
-      <p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>
-      <p><b>Resultado da votação de 15 de dezembro: aprovado por maioria qualificada.</b> Às 10:27 (hora de Lisboa) de 15.12.2026, a conta oficial da Tesla Europe no X anunciou: “EU countries have voted to approve Assisted Driving across the continent 🇪🇺” (“os países da UE votaram a favor da aprovação do Assisted Driving em todo o continente”) (<a href="https://x.com/teslaeurope/status/2132784551839637855">post da Tesla Europe</a>). Uma porta-voz da Comissão Europeia confirmou depois que “uma maioria qualificada, que exige o apoio de pelo menos 15 dos 27 países do bloco representando 65% da sua população, votou a favor da aprovação do sistema” (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X por @SawyerMerritt</a>). A contagem de votos e o sentido de voto de cada país ainda não foram divulgados, e a folha de votação ainda não está publicada no <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">registo de comitologia</a>.</p>
-<p><b>E agora, depois do sim?</b> Segundo a mesma porta-voz da Comissão, “a Comissão adotará agora, em janeiro, uma decisão que autoriza os Países Baixos a conceder uma homologação UE ao sistema Tesla Assisted Driving”, o que significa que o sistema poderá ser usado em toda a UE; não foi indicado um dia exato (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X</a>). A Tesla Europe diz que a disponibilização começa quando a Comissão publicar a aprovação e que o software está pronto (<a href="https://x.com/teslaeurope/status/2132784660543390140">post da Tesla Europe</a>). A aprovação europeia não se aplica no próprio dia. Segundo a Traficom finlandesa, depois de uma votação favorável demora cerca de três semanas até a aprovação produzir efeitos em toda a UE (<a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom, 11.11.2026</a>). A RDW respondeu a um particular que a Tesla só pode avançar depois de a Comissão adotar a decisão, sem indicar data, e que em casos anteriores passaram 24 a 48 dias (<a href="https://x.com/TADWatcherDE/status/2130967757093052644">divulgado no X, 10.12.2026</a>). Até lá, cada país pode continuar a reconhecer a aprovação neerlandesa a nível nacional.</p>
-    </div>
-    </div>
-  </aside>
-</div>
-
-<div class="wrap">
-<section class="list">
-  <h2 data-i18n="listH">Os 27 Estados-Membros</h2>
-  <div class="grid" id="list"></div>
 </section>
 
-<footer data-i18n="footer">
-  <h3>Fontes e dados</h3>
-  <ul>
-    <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
-    <li><b>Data e ordem de trabalhos:</b> <a href="https://circabc.europa.eu/d/d/workspace/SpacesStore/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">ordem de trabalhos provisória da 120.ª reunião do TCMV, 15.12.2026</a>, ponto 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>. A 09.12.2026, a autoridade croata DZM respondeu por escrito a um pedido de informação: “Please be informed that the vote is scheduled for December 15, 2026” (<a href="https://x.com/TADWatcherDE/status/2130629386453840200">publicado no X por @TADWatcherDE, 09.12.2026</a>). O comunicado do <a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">ministério francês dos Transportes (04.12.2026)</a> fala na “próxima votação prevista para 15 de dezembro”. Projeto de decisão da Comissão (D120043/01) no <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">registo de comitologia, reunião CMTD(2026)1974</a>, publicado a 10.12.2026. Prazo depois de um sim: <a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom (11.11.2026)</a>; resposta da RDW <a href="https://x.com/TADWatcherDE/status/2130967757093052644">divulgada no X (10.12.2026)</a>. Resultado: a <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe anunciou no X, a 15.12.2026 às 10:27 (hora de Lisboa)</a>, que os países da UE votaram a favor da aprovação do Assisted Driving em todo o continente, e que a <a href="https://x.com/teslaeurope/status/2132784660543390140">disponibilização começa quando a Comissão publicar a aprovação</a>. A folha de votação oficial ainda não estava publicada no registo de comitologia. Confirmação: uma porta-voz da Comissão Europeia confirmou que uma maioria qualificada votou a favor e disse que a Comissão adotará a decisão em janeiro de 2027 (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters, 15.12.2026</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração da porta-voz citada no X, 15.12.2026</a>).</li>
-    <li><b>Países que já aprovaram o TAD a nível nacional (12):</b> Países Baixos (RDW, aprovação provisória de 10.04.2026) e os que reconheceram essa aprovação: Lituânia (20.05), Estónia (29.05), Dinamarca (09.06), Bélgica (10.06), Eslovénia (07.09), Chéquia (21.09), Croácia (29.09), Eslováquia (16.10), Letónia (26.10), Finlândia (10.11) e Itália (19–20.11.2026). Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (atualizado 04.12.2026)</a>.</li>
-    <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
-  </ul>
-  Dados revistos a 15 de dezembro de 2026, 13:14 (hora de Lisboa). Página não oficial.
-</footer>
+<footer data-i18n="footer"></footer>
 </div>
 
 <script>
-const EU_TOTAL = 452162974;
-// code, nome, população (Decisão 2025/2427), aprovou nacionalmente
-const EN_NAMES = {DE:"Germany",FR:"France",IT:"Italy",ES:"Spain",PL:"Poland",RO:"Romania",NL:"Netherlands",BE:"Belgium",
+var EN_NAMES = {DE:"Germany",FR:"France",IT:"Italy",ES:"Spain",PL:"Poland",RO:"Romania",NL:"Netherlands",BE:"Belgium",
  CZ:"Czechia",PT:"Portugal",SE:"Sweden",GR:"Greece",HU:"Hungary",AT:"Austria",BG:"Bulgaria",DK:"Denmark",FI:"Finland",
  SK:"Slovakia",IE:"Ireland",HR:"Croatia",LT:"Lithuania",SI:"Slovenia",LV:"Latvia",EE:"Estonia",CY:"Cyprus",LU:"Luxembourg",MT:"Malta"};
-const C = [
- ["DE","Alemanha",83502300,0],["FR","França",68635943,0],["IT","Itália",59635202,1],["ES","Espanha",49093546,0],
- ["PL","Polónia",37475594,0],["RO","Roménia",19036031,0],["NL","Países Baixos",18191086,1],["BE","Bélgica",11900123,1],
- ["CZ","Chéquia",10921096,1],["PT","Portugal",10749635,0],["SE","Suécia",10583000,0],["GR","Grécia",10409547,0],
- ["HU","Hungria",9539502,0],["AT","Áustria",9180000,0],["BG","Bulgária",6437360,0],["DK","Dinamarca",5985790,1],
- ["FI","Finlândia",5626971,1],["SK","Eslováquia",5456246,1],["IE","Irlanda",5440278,0],["HR","Croácia",3874350,1],
- ["LT","Lituânia",2890664,1],["SI","Eslovénia",2130850,1],["LV","Letónia",1860565,1],["EE","Estónia",1369995,1],
- ["CY","Chipre",982966,0],["LU","Luxemburgo",680084,0],["MT","Malta",574250,0]
-].map(([code,name,pop,appr])=>({code,name:{pt:name,en:EN_NAMES[code]},pop,appr:!!appr}));
-const sel = new Set(C.filter(c=>c.appr).map(c=>c.code)); // por defeito: os que já aprovaram
-const byCode = Object.fromEntries(C.map(c=>[c.code,c]));
-const pct = p => p / EU_TOTAL * 100;
-let lang = 'pt';
-const loc = () => lang==='pt' ? 'pt-PT' : 'en-GB';
-const f1 = x => x.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});
-const f2 = x => x.toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2});
-const f0 = x => x.toLocaleString(loc());
-const nm = c => c.name[lang];
+// code, nome, já aprovou o TAD a nível nacional (1/0)
+var C = [
+ ["DE","Alemanha",0],["FR","França",0],["IT","Itália",1],["ES","Espanha",0],["PL","Polónia",0],["RO","Roménia",0],
+ ["NL","Países Baixos",1],["BE","Bélgica",1],["CZ","Chéquia",1],["PT","Portugal",0],["SE","Suécia",0],["GR","Grécia",0],
+ ["HU","Hungria",0],["AT","Áustria",0],["BG","Bulgária",0],["DK","Dinamarca",1],["FI","Finlândia",1],["SK","Eslováquia",1],
+ ["IE","Irlanda",0],["HR","Croácia",1],["LT","Lituânia",1],["SI","Eslovénia",1],["LV","Letónia",1],["EE","Estónia",1],
+ ["CY","Chipre",0],["LU","Luxemburgo",0],["MT","Malta",0]
+].map(function(a){ return {code:a[0], name:{pt:a[1], en:EN_NAMES[a[0]]}, appr:!!a[2]}; });
+var byCode = {}; C.forEach(function(c){ byCode[c.code]=c; });
+var lang = 'pt';
+var loc = function(){ return lang==='pt' ? 'pt-PT' : 'en-GB'; };
+var nm = function(c){ return c.name[lang]; };
 
-const T = {
+// Cronologia: st = done | next | pending. Atualizar aqui quando houver novidades.
+var STEPS = [
+ {st:'done',
+  pt:{t:'Votação no TCMV aprovada', when:'15 de dezembro de 2026', d:'Maioria qualificada a favor, confirmada por uma porta-voz da Comissão Europeia.'},
+  en:{t:'TCMV vote approved', when:'15 December 2026', d:'Qualified majority in favour, confirmed by a European Commission spokesperson.'}},
+ {st:'next',
+  pt:{t:'A Comissão adota a decisão de execução', when:'Janeiro de 2027 (dia exato não indicado)', d:'A decisão autoriza os Países Baixos (RDW) a conceder a homologação UE ao sistema. O calendário é o indicado pela porta-voz da Comissão.'},
+  en:{t:'The Commission adopts the implementing decision', when:'January 2027 (exact day not given)', d:'The decision authorises the Netherlands (RDW) to grant the EU type-approval for the system. The timing is the one given by the Commission spokesperson.'}},
+ {st:'pending',
+  pt:{t:'A RDW concede a homologação UE', when:'Depois da decisão da Comissão · sem data', d:'A homologação é concedida pela autoridade neerlandesa ao abrigo da decisão da Comissão.'},
+  en:{t:'RDW grants the EU type-approval', when:'After the Commission decision · no date', d:'The approval is granted by the Dutch authority under the Commission decision.'}},
+ {st:'pending',
+  pt:{t:'Lançamento da Tesla na UE', when:'Sem data anunciada', d:'A Tesla diz que o lançamento começa quando a Comissão publicar a aprovação e que o software está pronto.'},
+  en:{t:'Tesla rollout across the EU', when:'No date announced', d:'Tesla says the rollout begins once the Commission publishes the approval, and that the software is ready.'}}
+];
+
+var T = {
  pt: {
-  desc: 'Mapa interativo da votação do Tesla Assisted Driving (FSD) no comité TCMV a 15 de dezembro de 2026: 15 países e 65% da população da UE.',
-  sub: 'Votação europeia do <b>Tesla Assisted Driving</b> (antes FSD Supervised) no comité TCMV, <b>15 de dezembro de 2026</b>. Clica nos países para marcar quem vota a favor e vê se os requisitos são atingidos.',
-  lgNone:'Sem seleção', lgYes:'A favor', lgAppr:'Já aprovou o TAD a nível nacional', lgNon:'Fora da UE (não vota)',
-  req:'Requisitos', kCountries:'Países a favor', kCountriesMin:'(mín. 15 de 27)', kPop:'População da UE', kPopMin:'(mín. 65%)',
-  bAppr:'Selecionar países que já aprovaram o FSD', bAll:'Selecionar todos', bClear:'Limpar',
-  rules: '<p><b>Regra:</b> maioria qualificada. É preciso pelo menos 55% dos Estados-Membros, ou seja 15 dos 27, que representem pelo menos 65% da população da UE (art. 16.º, n.º 4, TUE, aplicado ao TCMV pelo procedimento de exame do Regulamento (UE) n.º 182/2011).</p>\n<p><b>Minoria de bloqueio:</b> só bloqueia se tiver pelo menos 4 países. Se 24 ou mais países votarem a favor, a proposta passa mesmo que fiquem abaixo dos 65% da população. Abstenções contam como votos contra.</p>\n<p><b>Resultado da votação de 15 de dezembro: aprovado por maioria qualificada.</b> Às 10:27 (hora de Lisboa) de 15.12.2026, a conta oficial da Tesla Europe no X anunciou: “EU countries have voted to approve Assisted Driving across the continent 🇪🇺” (“os países da UE votaram a favor da aprovação do Assisted Driving em todo o continente”) (<a href="https://x.com/teslaeurope/status/2132784551839637855">post da Tesla Europe</a>). Uma porta-voz da Comissão Europeia confirmou depois que “uma maioria qualificada, que exige o apoio de pelo menos 15 dos 27 países do bloco representando 65% da sua população, votou a favor da aprovação do sistema” (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X por @SawyerMerritt</a>). A contagem de votos e o sentido de voto de cada país ainda não foram divulgados, e a folha de votação ainda não está publicada no <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">registo de comitologia</a>.</p>\n<p><b>E agora, depois do sim?</b> Segundo a mesma porta-voz da Comissão, “a Comissão adotará agora, em janeiro, uma decisão que autoriza os Países Baixos a conceder uma homologação UE ao sistema Tesla Assisted Driving”, o que significa que o sistema poderá ser usado em toda a UE; não foi indicado um dia exato (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X</a>). A Tesla Europe diz que a disponibilização começa quando a Comissão publicar a aprovação e que o software está pronto (<a href="https://x.com/teslaeurope/status/2132784660543390140">post da Tesla Europe</a>). A aprovação europeia não se aplica no próprio dia. Segundo a Traficom finlandesa, depois de uma votação favorável demora cerca de três semanas até a aprovação produzir efeitos em toda a UE (<a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom, 11.11.2026</a>). A RDW respondeu a um particular que a Tesla só pode avançar depois de a Comissão adotar a decisão, sem indicar data, e que em casos anteriores passaram 24 a 48 dias (<a href="https://x.com/TADWatcherDE/status/2130967757093052644">divulgado no X, 10.12.2026</a>). Até lá, cada país pode continuar a reconhecer a aprovação neerlandesa a nível nacional.</p>',
-  banner: '<p class="bh">Aprovado! Os países da UE votaram a favor do TAD (FSD supervisionado) a 15 de dezembro de 2026</p><p class="bs">A <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> anunciou o resultado às 10:27 (hora de Lisboa), e uma porta-voz da Comissão Europeia confirmou que uma maioria qualificada votou a favor (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>). Segundo a Comissão, a decisão será adotada em janeiro de 2027 (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração citada no X</a>); o <a href="https://x.com/teslaeurope/status/2132784660543390140">lançamento começa quando a Comissão publicar a aprovação</a>. A folha de votação com os votos de cada país ainda não foi publicada.</p>',
-  listH:'Os 27 Estados-Membros', tag:'já aprovou',
-  footer: `<h3>Fontes e dados</h3>
-  <div class="cols">
-  <ul>
-    <li><b>População:</b> valores oficiais para a votação por maioria qualificada em 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Decisão (UE, Euratom) 2025/2427 do Conselho</a> (Anexo III do Regulamento Interno; UE-27 = 452 162 974; limiar de 65% = 293 905 933). Os valores de 2027 só se aplicam a partir de 1 de janeiro de 2027.</li>
-    <li><b>Data e ordem de trabalhos:</b> <a href="https://circabc.europa.eu/d/d/workspace/SpacesStore/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">ordem de trabalhos provisória da 120.ª reunião do TCMV, 15.12.2026</a>, ponto 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>. A 09.12.2026, a autoridade croata DZM respondeu por escrito a um pedido de informação: “Please be informed that the vote is scheduled for December 15, 2026” (<a href="https://x.com/TADWatcherDE/status/2130629386453840200">publicado no X por @TADWatcherDE, 09.12.2026</a>). O comunicado do <a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">ministério francês dos Transportes (04.12.2026)</a> fala na “próxima votação prevista para 15 de dezembro”. Projeto de decisão da Comissão (D120043/01) no <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">registo de comitologia, reunião CMTD(2026)1974</a>, publicado a 10.12.2026. Prazo depois de um sim: <a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom (11.11.2026)</a>; resposta da RDW <a href="https://x.com/TADWatcherDE/status/2130967757093052644">divulgada no X (10.12.2026)</a>. Resultado: a <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe anunciou no X, a 15.12.2026 às 10:27 (hora de Lisboa)</a>, que os países da UE votaram a favor da aprovação do Assisted Driving em todo o continente, e que a <a href="https://x.com/teslaeurope/status/2132784660543390140">disponibilização começa quando a Comissão publicar a aprovação</a>. A folha de votação oficial ainda não estava publicada no registo de comitologia. Confirmação: uma porta-voz da Comissão Europeia confirmou que uma maioria qualificada votou a favor e disse que a Comissão adotará a decisão em janeiro de 2027 (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters, 15.12.2026</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">declaração da porta-voz citada no X, 15.12.2026</a>).</li>
-    <li><b>Países que já aprovaram o TAD a nível nacional (12):</b> Países Baixos (RDW, aprovação provisória de 10.04.2026) e os que reconheceram essa aprovação: Lituânia (20.05), Estónia (29.05), Dinamarca (09.06), Bélgica (10.06), Eslovénia (07.09), Chéquia (21.09), Croácia (29.09), Eslováquia (16.10), Letónia (26.10), Finlândia (10.11) e Itália (19–20.11.2026). Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (atualizado 04.12.2026)</a>.</li>
-  </ul>
-  <ul>
-    <li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>
-  </ul>
-  </div>
-  <div class="meta">Dados revistos a 15 de dezembro de 2026, 13:14 (hora de Lisboa). Página não oficial.</div>
-`,
-  countriesOk:'Requisito de países atingido.', countriesMiss: n => `Faltam ${n} ${n===1?'país':'países'}.`,
-  popOk:'Requisito de população atingido.', popMiss: (pp, hab) => `Faltam ${pp} pontos percentuais (${hab} habitantes).`,
-  approved:'Aprovado', notApproved:'Não aprovado',
-  vBase: (n,p) => `${n} ${n===1?'país':'países'} a favor, com ${p}% da população. Os dois requisitos estão cumpridos.`,
-  vBlock: (n,p,out) => `${n} países a favor, mas só ${p}% da população. Passa na mesma: os ${out} países restantes são menos de 4 e não formam minoria de bloqueio.`,
-  vFail: (n,p,m) => `${n} ${n===1?'país':'países'} a favor, com ${p}% da população. Falta: ${m.join(' e ')}.`,
-  missN: n => `${n} ${n===1?'país':'países'}`, missP: pp => `${pp} pontos percentuais de população`,
-  outNote: (out,p,block) => `Fora da seleção: ${out} ${out===1?'país':'países'}, ${p}% da população` + (block ? ' (minoria de bloqueio possível).' : '.'),
-  tipPop: p => `${p}% da população da UE`, tipAppr:' · já aprovou o TAD', tipYes:' · a favor',
+  desc:'Tesla Assisted Driving (FSD supervisionado) aprovado na UE a 15 de dezembro de 2026: o que vem a seguir e onde já está aprovado.',
+  sub:'O que acontece a seguir ao voto europeu sobre o <b>Tesla Assisted Driving</b> (TAD, antes FSD Supervised).',
+  banner:'<p class="bh">Aprovado por maioria qualificada a 15 de dezembro de 2026</p>' +
+   '<p class="bs">Os países da UE votaram a favor do TAD (FSD supervisionado) no comité técnico da Comissão (TCMV). Uma porta-voz da Comissão Europeia confirmou-o (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>) e a <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> anunciou o resultado às 10:27 (hora de Lisboa). Falta a decisão formal da Comissão.</p>',
+  nextH:'O que vem a seguir',
+  chip:{done:'Concluído', next:'Seguinte', pending:'Pendente'},
+  meanH:'O que isto significa',
+  mean:'<ul>' +
+   '<li>Segundo a porta-voz da Comissão, a decisão significa que o sistema poderá ser usado em toda a UE, incluindo os países que ainda não o aprovaram a nível nacional (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
+   '<li>É um sistema supervisionado: o condutor tem de se manter atento (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
+   '<li>Segundo a <a href="https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/">Electrek</a>, a aprovação da RDW abrange veículos com HW4 (AI4) ou mais recentes; os HW3 ficam de fora.</li>' +
+   '<li>O lançamento é feito pela Tesla e só começa depois de a Comissão publicar a aprovação.</li></ul>',
+  availH:'Disponibilidade por país',
+  availP:'Estado da aprovação do TAD nos 27 Estados-Membros. Mostra a aprovação, não significa que o sistema já esteja ativo em todos os carros desse país.',
+  lgAppr:'Já aprovado a nível nacional', lgEu:'Chega com a homologação europeia', lgNon:'Fora da UE',
+  hAppr:'Já aprovado a nível nacional', hEu:'Chega com a homologação europeia',
+  stAppr:'Já aprovado a nível nacional', stEu:'Chega com a homologação europeia',
+  mapLabel:'Mapa da Europa',
+  footer:'<h3>Fontes e dados</h3><div class="cols"><ul>' +
+   '<li><b>Resultado da votação:</b> Tesla Europe, <a href="https://x.com/teslaeurope/status/2132784551839637855">anúncio do resultado</a> e <a href="https://x.com/teslaeurope/status/2132784660543390140">publicação sobre o lançamento</a>; <a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://news.bloomberglaw.com/artificial-intelligence/tesla-secures-approval-to-launch-assisted-driving-across-the-eu">Bloomberg</a>; <a href="https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/">Electrek</a>.</li>' +
+   '<li><b>Calendário da Comissão (janeiro de 2027):</b> declaração da porta-voz da Comissão citada por <a href="https://x.com/SawyerMerritt/status/2132809190590533650">Sawyer Merritt no X</a> (<a href="https://x.com/TADWatcherDE/status/2132810210796347537">versão alemã, @TADWatcherDE</a>).</li>' +
+   '<li><b>Homologação UE:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explicação da homologação europeia</a>; projeto de decisão da Comissão D120043/01 no <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">registo de comitologia</a> (autoriza os Países Baixos a conceder a homologação UE).</li>' +
+   '</ul><ul>' +
+   '<li><b>Países com aprovação nacional (12):</b> Países Baixos (RDW) e os que reconheceram essa aprovação: Lituânia, Estónia, Dinamarca, Bélgica, Eslovénia, Chéquia, Croácia, Eslováquia, Letónia, Finlândia e Itália. Fontes: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC</a>, <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag</a>.</li>' +
+   '<li><b>Mapa:</b> Natural Earth, 1:50m Admin 0 (domínio público), projeção azimutal equivalente de Lambert. Chipre aparece num círculo no canto inferior direito; Luxemburgo e Malta têm círculos para facilitar o toque.</li>' +
+   '</ul></div><div class="meta">Dados revistos a 15 de dezembro de 2026, 13:21 (hora de Lisboa). Página não oficial.</div>'
  },
  en: {
-  desc: 'Interactive map of the Tesla Assisted Driving (FSD) vote in the EU TCMV committee on 15 December 2026: 15 countries and 65% of the EU population.',
-  sub: 'EU vote on <b>Tesla Assisted Driving</b> (formerly FSD Supervised) in the TCMV committee, <b>15 December 2026</b>. Click countries to mark who votes in favour and watch the requirements change.',
-  lgNone:'Not selected', lgYes:'In favour', lgAppr:'Already approved TAD nationally', lgNon:'Outside the EU (no vote)',
-  req:'Requirements', kCountries:'Countries in favour', kCountriesMin:'(min. 15 of 27)', kPop:'EU population', kPopMin:'(min. 65%)',
-  bAppr:'Select countries that have already approved FSD', bAll:'Select all', bClear:'Clear',
-  rules: '<p><b>Rule:</b> qualified majority. At least 55% of the Member States, i.e. 15 of 27, representing at least 65% of the EU population (Art. 16(4) TEU, applied to the TCMV through the examination procedure of Regulation (EU) No 182/2011).</p>\n<p><b>Blocking minority:</b> it only blocks if it includes at least 4 countries. If 24 or more countries vote in favour, the proposal passes even if they are below 65% of the population. Abstentions count as votes against.</p>\n<p><b>Result of the 15 December vote: approved by a qualified majority.</b> At 10:27 (Lisbon time) on 15.12.2026, the official Tesla Europe account on X announced: “EU countries have voted to approve Assisted Driving across the continent 🇪🇺” (<a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe post</a>). A European Commission spokesperson later confirmed that “a qualified majority, which requires support from at least 15 of the bloc’s 27 countries representing 65% of its population, voted in favor of approving the system” (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">statement quoted on X by @SawyerMerritt</a>). The vote count and each country’s vote have not been released yet, and the voting sheet is not yet published in the <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">comitology register</a>.</p>\n<p><b>What happens next, after the yes?</b> According to the same Commission spokesperson, “the Commission will now adopt a decision authorizing the Netherlands to grant an EU type-approval to the Tesla Assisted Driving system in January, which means that the system can be deployed across the EU”; no exact day was given (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">statement quoted on X</a>). Tesla Europe says the rollout will begin once the Commission publishes the approval and that the software is ready (<a href="https://x.com/teslaeurope/status/2132784660543390140">Tesla Europe post</a>). EU approval does not apply on the day itself. According to Finland’s Traficom, after a successful vote it takes about three weeks for the approval to take effect throughout the EU (<a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom, 11.11.2026</a>). The RDW told a member of the public that Tesla can only roll out once the Commission adopts the decision, giving no date, and that in earlier cases this took 24 to 48 days (<a href="https://x.com/TADWatcherDE/status/2130967757093052644">published on X, 10.12.2026</a>). Until then, each country can still recognise the Dutch approval nationally.</p>',
-  banner: '<p class="bh">Approved! EU countries voted in favour of TAD (supervised FSD) on 15 December 2026</p><p class="bs"><a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> announced the result at 10:27 (Lisbon time), and a European Commission spokesperson confirmed that a qualified majority voted in favour (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>). According to the Commission, the decision will be adopted in January 2027 (<a href="https://x.com/SawyerMerritt/status/2132809190590533650">statement quoted on X</a>); <a href="https://x.com/teslaeurope/status/2132784660543390140">rollout starts once the Commission publishes the approval</a>. The voting sheet with each country’s vote has not been published yet.</p>',
-  listH:'The 27 Member States', tag:'already approved',
-  footer: `<h3>Sources and data</h3>
-  <div class="cols">
-  <ul>
-    <li><b>Population:</b> official figures for qualified-majority voting in 2026, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025D2427">Council Decision (EU, Euratom) 2025/2427</a> (Annex III to the Rules of Procedure; EU-27 = 452,162,974; 65% threshold = 293,905,933). The 2027 figures only apply from 1 January 2027.</li>
-    <li><b>Date and agenda:</b> <a href="https://circabc.europa.eu/d/d/workspace/SpacesStore/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf">draft agenda of the 120th TCMV meeting, 15.12.2026</a>, item 4, “with possible vote”; <a href="https://electrek.co/2026/11/25/eu-delays-tesla-fsd-vote-december-15-tcmv/">Electrek, 25.11.2026</a>. On 09.12.2026, the Croatian authority DZM replied in writing to an information request: “Please be informed that the vote is scheduled for December 15, 2026” (<a href="https://x.com/TADWatcherDE/status/2130629386453840200">published on X by @TADWatcherDE, 09.12.2026</a>). The <a href="https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement">French Ministry of Transport press release (04.12.2026)</a> refers to the “next vote planned for 15 December”. Commission draft decision (D120043/01) in the <a href="https://ec.europa.eu/transparency/comitology-register/screen/meetings/CMTD(2026)1974/consult?lang=en">comitology register, meeting CMTD(2026)1974</a>, published on 10.12.2026. Timing after a yes: <a href="https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads">Traficom (11.11.2026)</a>; RDW reply <a href="https://x.com/TADWatcherDE/status/2130967757093052644">published on X (10.12.2026)</a>. Result: <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe announced on X on 15.12.2026 at 10:27 (Lisbon time)</a> that EU countries had voted to approve Assisted Driving across the continent, and that the <a href="https://x.com/teslaeurope/status/2132784660543390140">rollout will begin once the Commission publishes the approval</a>. The official voting sheet had not yet been published in the comitology register. Confirmation: a European Commission spokesperson confirmed that a qualified majority voted in favour and said the Commission will adopt the decision in January 2027 (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters, 15.12.2026</a>; <a href="https://x.com/SawyerMerritt/status/2132809190590533650">spokesperson’s statement quoted on X, 15.12.2026</a>).</li>
-    <li><b>Countries that have already approved TAD nationally (12):</b> the Netherlands (RDW, provisional approval on 10.04.2026) and those that recognised that approval: Lithuania (20.05), Estonia (29.05), Denmark (09.06), Belgium (10.06), Slovenia (07.09), Czechia (21.09), Croatia (29.09), Slovakia (16.10), Latvia (26.10), Finland (10.11) and Italy (19–20.11.2026). Sources: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC, 01.12.2026</a>; <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW</a>; <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag (updated 04.12.2026)</a>.</li>
-  </ul>
-  <ul>
-    <li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus is shown as a circle in the bottom-right corner; Luxembourg and Malta have circles to make tapping easier.</li>
-  </ul>
-  </div>
-  <div class="meta">Data checked on 15 December 2026, 13:14 (Lisbon time). Unofficial page.</div>
-`,
-  countriesOk:'Country requirement met.', countriesMiss: n => `${n} more ${n===1?'country':'countries'} needed.`,
-  popOk:'Population requirement met.', popMiss: (pp, hab) => `${pp} percentage points needed (${hab} inhabitants).`,
-  approved:'Approved', notApproved:'Not approved',
-  vBase: (n,p) => `${n} ${n===1?'country':'countries'} in favour, with ${p}% of the population. Both requirements are met.`,
-  vBlock: (n,p,out) => `${n} countries in favour, but only ${p}% of the population. It passes anyway: the ${out} remaining countries are fewer than 4 and cannot form a blocking minority.`,
-  vFail: (n,p,m) => `${n} ${n===1?'country':'countries'} in favour, with ${p}% of the population. Missing: ${m.join(' and ')}.`,
-  missN: n => `${n} ${n===1?'country':'countries'}`, missP: pp => `${pp} percentage points of population`,
-  outNote: (out,p,block) => `Not selected: ${out} ${out===1?'country':'countries'}, ${p}% of the population` + (block ? ' (possible blocking minority).' : '.'),
-  tipPop: p => `${p}% of the EU population`, tipAppr:' · already approved TAD', tipYes:' · in favour',
+  desc:'Tesla Assisted Driving (supervised FSD) approved in the EU on 15 December 2026: what happens next and where it is already approved.',
+  sub:'What happens after the EU vote on <b>Tesla Assisted Driving</b> (TAD, formerly FSD Supervised).',
+  banner:'<p class="bh">Approved by qualified majority on 15 December 2026</p>' +
+   '<p class="bs">EU countries voted in favour of TAD (supervised FSD) in the Commission’s technical committee (TCMV). A European Commission spokesperson confirmed it (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>) and <a href="https://x.com/teslaeurope/status/2132784551839637855">Tesla Europe</a> announced the result at 10:27 (Lisbon time). The Commission’s formal decision is still to come.</p>',
+  nextH:'What happens next',
+  chip:{done:'Done', next:'Next', pending:'Pending'},
+  meanH:'What this means',
+  mean:'<ul>' +
+   '<li>According to the Commission spokesperson, the decision means the system can be used across the EU, including countries that have not yet approved it nationally (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
+   '<li>It is a supervised system: the driver must stay attentive (<a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>).</li>' +
+   '<li>According to <a href="https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/">Electrek</a>, the RDW approval covers HW4 (AI4) vehicles or newer; HW3 cars are left out.</li>' +
+   '<li>The rollout is done by Tesla and only starts after the Commission publishes the approval.</li></ul>',
+  availH:'Availability by country',
+  availP:'Approval status of TAD in the 27 member states. It shows the approval, not that the system is already active in every car in that country.',
+  lgAppr:'Already approved nationally', lgEu:'Arrives with EU type-approval', lgNon:'Outside the EU',
+  hAppr:'Already approved nationally', hEu:'Arrives with EU type-approval',
+  stAppr:'Already approved nationally', stEu:'Arrives with EU type-approval',
+  mapLabel:'Map of Europe',
+  footer:'<h3>Sources and data</h3><div class="cols"><ul>' +
+   '<li><b>Vote result:</b> Tesla Europe, <a href="https://x.com/teslaeurope/status/2132784551839637855">result announcement</a> and <a href="https://x.com/teslaeurope/status/2132784660543390140">rollout post</a>; <a href="https://www.investing.com/news/stock-market-news/eu-countries-approve-teslaassisted-driving-across-europe-5086909">Reuters</a>; <a href="https://news.bloomberglaw.com/artificial-intelligence/tesla-secures-approval-to-launch-assisted-driving-across-the-eu">Bloomberg</a>; <a href="https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/">Electrek</a>.</li>' +
+   '<li><b>Commission timing (January 2027):</b> statement by the Commission spokesperson quoted by <a href="https://x.com/SawyerMerritt/status/2132809190590533650">Sawyer Merritt on X</a> (<a href="https://x.com/TADWatcherDE/status/2132810210796347537">German version, @TADWatcherDE</a>).</li>' +
+   '<li><b>EU type-approval:</b> <a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">RDW, explanation of the European type-approval</a>; draft Commission decision D120043/01 in the <a href="https://ec.europa.eu/transparency/comitology-register/screen/documents/120043/1/consult">comitology register</a> (authorises the Netherlands to grant the EU type-approval).</li>' +
+   '</ul><ul>' +
+   '<li><b>Countries with national approval (12):</b> the Netherlands (RDW) and those that recognised that approval: Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland and Italy. Sources: <a href="https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/">ETSC</a>, <a href="https://www.tesla-mag.com/en/tesla-fsd-supervised-europe-approved-countries-tracker/">Tesla Mag</a>.</li>' +
+   '<li><b>Map:</b> Natural Earth, 1:50m Admin 0 (public domain), Lambert azimuthal equal-area projection. Cyprus appears in a circle at the bottom right; Luxembourg and Malta have circles to make them easier to tap.</li>' +
+   '</ul></div><div class="meta">Data reviewed on 15 December 2026, 13:21 (Lisbon time). Unofficial page.</div>'
  }
 };
 
 // language: ?lang= > saved choice > browser language (Portuguese -> pt, otherwise en)
 function detectLang(){
-  try { const q = new URLSearchParams(location.search).get('lang'); if (q==='en'||q==='pt') return q; } catch(e){}
-  try { const s = localStorage.getItem('tad-tracker:lang'); if (s==='en'||s==='pt') return s; } catch(e){}
-  const bl = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q==='en'||q==='pt') return q; } catch(e){}
+  try { var s = localStorage.getItem('tad-tracker:lang'); if (s==='en'||s==='pt') return s; } catch(e){}
+  var bl = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
   return /^pt/i.test(bl) ? 'pt' : 'en';
 }
 lang = detectLang();
 
+var mapEls = {};
+document.querySelectorAll('#map [data-code]').forEach(function(el){ (mapEls[el.dataset.code] = mapEls[el.dataset.code] || []).push(el); });
+
+function buildSteps(){
+  var d = T[lang], ol = document.getElementById('steps'); ol.innerHTML = '';
+  STEPS.forEach(function(s, i){
+    var x = s[lang], li = document.createElement('li');
+    li.className = 'step ' + s.st;
+    li.innerHTML = '<div class="dot" aria-hidden="true">' + (s.st==='done' ? '✓' : (i+1)) + '</div>' +
+      '<div class="body"><p class="t"><span class="chip">' + d.chip[s.st] + '</span>' + x.t + '</p>' +
+      '<p class="when">' + x.when + '</p><p class="d">' + x.d + '</p></div>';
+    ol.appendChild(li);
+  });
+}
+function buildLists(){
+  var sorted = C.slice().sort(function(a,b){ return nm(a).localeCompare(nm(b), loc()); });
+  [['lAppr',true,'hAppr'],['lEu',false,'hEu']].forEach(function(g){
+    var ul = document.getElementById(g[0]); ul.innerHTML = '';
+    var items = sorted.filter(function(c){ return c.appr === g[1]; });
+    items.forEach(function(c){ var li = document.createElement('li'); li.textContent = nm(c); ul.appendChild(li); });
+    document.getElementById(g[2]).textContent = T[lang][g[2]] + ' (' + items.length + ')';
+  });
+}
 function applyLang(){
-  const d = T[lang];
+  var d = T[lang];
   document.documentElement.lang = lang==='pt' ? 'pt-PT' : 'en';
-  const md = document.querySelector('meta[name="description"]'); if (md) md.content = d.desc;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v = d[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  var md = document.querySelector('meta[name="description"]'); if (md) md.content = d.desc;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var v = d[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===lang); });
   document.querySelector('.lang').setAttribute('aria-label', lang==='pt' ? 'Idioma' : 'Language');
-  buildList();
-  for (const [code, els] of Object.entries(mapEls)) for (const el of els) el.setAttribute('aria-label', nm(byCode[code]));
-  render();
+  document.getElementById('map').setAttribute('aria-label', d.mapLabel);
+  buildSteps(); buildLists();
+  Object.keys(mapEls).forEach(function(code){
+    mapEls[code].forEach(function(el){ el.setAttribute('aria-label', nm(byCode[code]) + ': ' + (byCode[code].appr ? d.stAppr : d.stEu)); });
+  });
 }
 function setLang(l, save){
   lang = l;
   if (save) { try { localStorage.setItem('tad-tracker:lang', l); } catch(e){} }
   applyLang();
 }
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang, true)));
+document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
 
-const mapEls = {};
-document.querySelectorAll('#map [data-code]').forEach(el=>{(mapEls[el.dataset.code] ||= []).push(el);});
+// estado do mapa (fixo, sem seleção)
+C.forEach(function(c){
+  (mapEls[c.code]||[]).forEach(function(el){ el.classList.toggle('appr', c.appr); });
+  document.querySelectorAll('#map [data-lbl="' + c.code + '"]').forEach(function(l){ l.classList.toggle('appr', c.appr); });
+});
 
-// list
-const list = document.getElementById('list');
-const listEls = {};
-function buildList(){
-  const sorted = [...C].sort((a,b)=>nm(a).localeCompare(nm(b), loc()));
-  list.innerHTML = '';
-  for (const c of sorted){
-    const b = document.createElement('button');
-    b.className='li'; b.type='button'; b.setAttribute('aria-pressed', sel.has(c.code));
-    b.innerHTML = `<i class="box"></i><span class="nm">${nm(c)}${c.appr?`<span class="tag">${T[lang].tag}</span>`:''}</span><span class="pc">${f2(pct(c.pop))}%</span>`;
-    b.addEventListener('click',()=>toggle(c.code));
-    list.appendChild(b); listEls[c.code]=b;
-  }
-}
-
-function toggle(code){ sel.has(code)?sel.delete(code):sel.add(code); render(); }
-
-function render(){
-  let pop=0;
-  for (const c of C){
-    const on = sel.has(c.code);
-    for (const el of (mapEls[c.code]||[])) el.classList.toggle('appr', c.appr);
-    if (on) pop += c.pop;
-    for (const el of (mapEls[c.code]||[])){ el.classList.toggle('yes',on); el.setAttribute('aria-pressed', on); }
-    document.querySelectorAll(`#map [data-lbl="${c.code}"]`).forEach(l=>l.classList.toggle('yes',on));
-    listEls[c.code].setAttribute('aria-pressed', on);
-  }
-  const n = sel.size, p = pct(pop);
-  const out = 27 - n, outPop = 100 - p;
-  document.getElementById('cnt').textContent = n;
-  document.getElementById('pop').textContent = f1(p) + '%';
-  const bc = document.getElementById('barC'), bp = document.getElementById('barP');
-  bc.querySelector('i').style.width = (n/27*100)+'%';
-  bp.querySelector('i').style.width = Math.min(100,p)+'%';
-  bc.classList.toggle('ok', n>=15);
-  bp.classList.toggle('ok', p>=65);
-  const d = T[lang];
-  document.getElementById('missC').textContent = n>=15 ? d.countriesOk : d.countriesMiss(15-n);
-  document.getElementById('missP').textContent = p>=65 ? d.popOk : d.popMiss(f1(65-p), f0(Math.ceil(0.65*EU_TOTAL - pop)));
-
-  const base = n>=15 && p>=65;
-  const viaBlock = !base && n>=15 && out < 4; // minoria de bloqueio precisa de >= 4 países
-  const pass = base || viaBlock;
-  const v = document.getElementById('verdict');
-  v.classList.toggle('pass',pass); v.classList.toggle('fail',!pass);
-  document.getElementById('vBig').textContent = pass ? d.approved : d.notApproved;
-  let txt;
-  if (base) txt = d.vBase(n, f1(p));
-  else if (viaBlock) txt = d.vBlock(n, f1(p), out);
-  else {
-    const m=[]; if (n<15) m.push(d.missN(15-n)); if (p<65) m.push(d.missP(f1(65-p)));
-    txt = d.vFail(n, f1(p), m);
-  }
-  document.getElementById('vTxt').textContent = txt;
-  document.getElementById('vNote').textContent = d.outNote(out, f1(outPop), out>=4 && outPop>35);
-}
-
-// map interactions
-const tip = document.getElementById('tip'), box = document.getElementById('mapbox');
+// dicas ao passar/tocar
+var tip = document.getElementById('tip'), box = document.getElementById('mapbox'), tipTimer;
 function showTip(code, x, y){
-  const c = byCode[code]; if(!c) return;
-  tip.innerHTML = `${nm(c)}<small>${T[lang].tipPop(f2(pct(c.pop)))}${c.appr?T[lang].tipAppr:''}${sel.has(code)?T[lang].tipYes:''}</small>`;
-  const r = box.getBoundingClientRect();
-  let lx = x - r.left, ly = y - r.top;
+  var c = byCode[code]; if (!c) return;
+  tip.innerHTML = nm(c) + '<small>' + (c.appr ? T[lang].stAppr : T[lang].stEu) + '</small>';
+  var r = box.getBoundingClientRect();
+  var lx = x - r.left, ly = y - r.top;
   tip.classList.add('on');
-  const tw = tip.offsetWidth;
+  var tw = tip.offsetWidth;
   lx = Math.max(tw/2+4, Math.min(r.width - tw/2 - 4, lx));
-  if (ly < 60) { tip.style.transform='translate(-50%,20px)'; } else { tip.style.transform='translate(-50%,-115%)'; }
+  tip.style.transform = ly < 60 ? 'translate(-50%,20px)' : 'translate(-50%,-115%)';
   tip.style.left = lx+'px'; tip.style.top = ly+'px';
 }
 function hideTip(){ tip.classList.remove('on'); }
-let tipTimer;
-for (const [code, els] of Object.entries(mapEls)){
-  for (const el of els){
-    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
-    el.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
-    el.addEventListener('pointermove', e=>{ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
-    el.addEventListener('pointerleave', e=>{ if(e.pointerType==='mouse') hideTip(); });
-    el.addEventListener('click', e=>{
-      toggle(code);
-      const r = el.getBoundingClientRect();
-      const x = e.clientX || r.left + r.width/2, y = e.clientY || r.top + r.height/2;
-      showTip(code, x, y);
-      if (e.pointerType !== 'mouse'){ clearTimeout(tipTimer); tipTimer=setTimeout(hideTip, 1800); }
+Object.keys(mapEls).forEach(function(code){
+  mapEls[code].forEach(function(el){
+    el.setAttribute('tabindex','0'); el.setAttribute('role','img');
+    el.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
+    el.addEventListener('pointermove', function(e){ if(e.pointerType==='mouse') showTip(code,e.clientX,e.clientY); });
+    el.addEventListener('pointerleave', function(e){ if(e.pointerType==='mouse') hideTip(); });
+    el.addEventListener('click', function(e){
+      var r = el.getBoundingClientRect();
+      showTip(code, e.clientX || r.left + r.width/2, e.clientY || r.top + r.height/2);
+      if (e.pointerType !== 'mouse'){ clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 2200); }
     });
-    el.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(code);} });
-    el.addEventListener('focus', ()=>{ const r=el.getBoundingClientRect(); showTip(code, r.left+r.width/2, r.top); });
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); showTip(code, r.left+r.width/2, r.top); });
     el.addEventListener('blur', hideTip);
-  }
-}
-
-document.getElementById('bAppr').addEventListener('click',()=>{ sel.clear(); C.forEach(c=>{ if(c.appr) sel.add(c.code); }); render(); });
-document.getElementById('bAll').addEventListener('click',()=>{ C.forEach(c=>sel.add(c.code)); render(); });
-document.getElementById('bClear').addEventListener('click',()=>{ sel.clear(); render(); });
+  });
+});
 applyLang();
 </script>
 </body>

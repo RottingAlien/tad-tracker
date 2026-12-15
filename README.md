@@ -1,14 +1,11 @@
 # TAD Tracker
 
-Mapa interativo para simular a votação do **Tesla Assisted Driving** (antes FSD Supervised) no comité TCMV da UE, a 15 de dezembro de 2026. Clica nos países para os marcar como "a favor" e vê em tempo real se os requisitos da maioria qualificada são atingidos: pelo menos 15 dos 27 Estados-Membros e 65% da população da UE.
+Estado e próximos passos do **Tesla Assisted Driving** (TAD, antes FSD Supervised) na UE, depois da aprovação por maioria qualificada no comité TCMV a 15 de dezembro de 2026.
 
-Página: https://tad-tracker.web.app
+Site: https://tad-tracker.web.app (PT | EN)
 
-- Alojamento: Firebase Hosting (plano Spark, sem faturação).
-- Idiomas: PT/EN (botão no topo; `?lang=en` ou `?lang=pt`; a escolha fica guardada).
-- Ao abrir, os 12 países que já aprovaram o TAD a nível nacional estão selecionados.
-- População: Decisão (UE, Euratom) 2025/2427 do Conselho (valores para 2026).
-- Mapa: Natural Earth 1:50m (domínio público).
-- `tools/build.py` gera o `index.html` a partir de `tools/template.html` e `tools/map.json`.
-
-Página não oficial. Dados revistos a 15 de dezembro de 2026.
+- Cronologia "O que vem a seguir": votação, decisão de execução da Comissão (janeiro de 2027, segundo a porta-voz), homologação UE pela RDW e lançamento da Tesla. Cada passo tem estado (concluído / seguinte / pendente). Edita o array `STEPS` em `tools/template.html`.
+- Mapa de disponibilidade: 12 países com aprovação nacional vs 15 que chegam com a homologação europeia (array `C`, campo `appr`).
+- Só factos com fonte; o que não está confirmado fica por indicar.
+- Uma única página estática (`index.html`) alojada no Firebase Hosting (plano gratuito).
+- Mapa: Natural Earth 1:50m Admin 0 (domínio público). `python3 tools/build.py` junta `tools/map.json` e `tools/template.html` e gera `index.html`.
