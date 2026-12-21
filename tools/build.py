@@ -6,12 +6,20 @@ off={'NL':(-6,-2),'BE':(-8,2),'DK':(0,4),'SI':(0,1),'HR':(2,6)}
 s=[f'<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="group" aria-label="Mapa da Europa">']
 s.append('<!-- Mapa: Natural Earth 1:50m Admin 0 (domínio público) -->')
 s.append('<g class="others">')
+CHP=None
 for n,p in m['other']:
+    if n=='Switzerland':
+        CHP=p; continue
     s.append(f'<path class="other" d="{p}"/>')
 s.append('</g><g class="countries">')
 for c,p in m['eu'].items():
     s.append(f'<path class="cty" data-code="{c}" d="{p}"/>')
+s.append(f'<path class="cty" data-code="CH" d="{CHP}"/>')
 s.append('</g><g class="labels">')
+import re as _re
+_n=[float(v) for v in _re.findall(r'-?\d+\.?\d*',CHP)]
+_xs=_n[0::2];_ys=_n[1::2]
+s.append(f'<text class="lbl" data-lbl="CH" x="{round((min(_xs)+max(_xs))/2,1)}" y="{round((min(_ys)+max(_ys))/2+3,1)}">CH</text>')
 for c in LABEL:
     x,y,_=m['dots'][c]
     dx,dy=off.get(c,(0,0))
